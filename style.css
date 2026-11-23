@@ -1,7 +1,138 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
 header {
-    background-color: #edf5f3;
+    height: 95px;
+    background-color: #ffff;
     display:flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+}
+
+header img{
+    height: 50px;
+}
+
+header nav{
+    text-decoration: none;
+    display: flex;
+    flex-direction: row;
+    gap: 5vh;
+}
+
+header nav a{
+    text-decoration: none;
+    font-size: 20px;
+    color: inherit;
+}
+
+.header-icons{
+    display: flex;
+    flex-direction: row;
+    gap: 5vh;
+}
+
+#icon-lupa{
+    font-size: 25px;
+    background: none;
+    border: none;
+}
+
+#icon-user{
+    font-size: 40px;
+    background: none;
+    border: none;
+    color:#00734F
+}
+
+.home {
+    display: flex;
+    flex-direction: column;
+    height: 465px;
+    width: 100%;
+    background-image: url('img/background-img.png'), linear-gradient(to right, #79b4a1 30%, #EAF8EF);
+    background-size: auto 185%, cover;
+    background-position: right 65%, center;
+    background-repeat: no-repeat, no-repeat;
+}
+
+.home-superior{
+    display: flex;
+    flex-direction: column;
+    padding: 60px; 
+    gap: 15px;
+}
+
+.home-inferior p{
+    font-size: 15px;
+}
+
+.home-inferior{
+    display: flex;
+    flex-direction: row, i;
+}
+
+.h2-verde{
+    font-size: 48px;
+    color: #112A25;
+}
+
+.h2-amarelo{
+    font-size: 40px;
+    color: #FFC93C;
+    /*-webkit-text-stroke: 1px #112A25;*/
+}
+
+.search-bar-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 80px;
+    max-width: 75%;
+    gap: 12px;
+    width: 100%;
+    max-width: 75%;
+    padding: 6px 6px 6px 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-sizing: border-box;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.search-bar-container .fa-magnifying-glass {
+    font-size: 20px;
+    color: #112A25;
+    flex-shrink: 0;
+}
+
+#comparar-preco-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+    padding: 0 20px;
+    background-color: #112A25;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2 ease, transform 0.15s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+#comparar-preco-btn:hover {
+    background-color: #1d3f38;
+}
+
+#comparar-preco-btn:active {
+    transform: scale(0.98);
 }

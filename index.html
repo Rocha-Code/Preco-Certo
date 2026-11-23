@@ -1,34 +1,175 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PreçoCerto</title>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PreçoCerto</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-<body>
-    <header>
-        <h1>PreçoCerto</h1>
-        <nav>
-            <img src="https://www.figma.com/design" alt="Logo do site">
-            <a href="Comparador">Comparador</a>
-            <a href="início">início</a>
-            <a href="Novo preço">Novo preço</a>
-            <a href="Meu perfil">Meu perfil</a>
-        </nav>
-        <div class="header-icons">
-            <button><i class="fa-solid fa-magnifying-glass"></i></button>
-            <button><i class="fa-solid fa-circle-user"></i></button>
-        </div>
-    </header>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <img src="./img/logo-preco-certo.jpg" alt="">
+            <nav>
+                <a href="Comparador">Comparador</a>
+                <a href="início">início</a>
+                <a href="Novo preço">Novo preço</a>
+                <a href="Meu perfil">Meu perfil</a>
+            </nav>
+            <div class="header-icons">
+                <button id="icon-lupa"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button id="icon-user"><i class="fa-solid fa-circle-user icon-user-color"></i></button>
+            </div>
+        </header>
 
-    <main></main>
-    
-    <footer></footer>
-</body>
+        <main>
+            <section class="home">
+                <div class="home-superior">
+                    <h2><span class="h2-verde">Compare preços.</span><br><span class="h2-amarelo">Faça escolhas<br>inteligentes.</span></h2>
+                    <p>Encontre os melhores preços e ofertas perto de você</p>
+                    <div class="search-bar-container">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Busque um produto ou estabelecimento">
+                        <button id="comparar-preco-btn">Comparar preços<i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="home-inferior">
+                    <p>todas as lojas em<br>um so lugar</p>
+                    <p>compare preços online e em lojas físicas<br></p>
+                    <p>Economize tempo<br>e dinheiro</p>
+                    <p>informações confiáveis<br>e sempre atualizadas</p>
+                    <h3>Explore por categoria<h3>
+                    <ul>
+                        <li>Eletrônicos
+                            <p>celulares, notebooks<br>fones e muito mais</p>
+                        </li>
+                        <li>Casa
+                            <p>móveis, decoração<br>eletrodomésticos</p>
+                        </li>
+                        <li>Moda
+                            <p>roupas, tênis<br>acessórios</p>
+                        </li>
+                        <li>Mercado
+                            <p>alimentos, bebidas<br>higiene e limpeza</p>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+                <main>
+                    <h2>Compare Preços</h2>
+                    <p>Encontre o melhor preço em diferentes lojas, online ou perto de você</p>
+
+                    <form action="search" method="get">
+                        <input type="text" name="query" placeholder="Fone Bluethoof" required>
+                        <button type="submit">Pesquisar</button>
+                    </form>
+                    <din class="filtros">
+                        <select>
+                            <option>categoria</option>
+                        </select>
+
+                        <select>
+                            <option>Loja</option>
+                        </select>
+
+                        <select>
+                            <option>online ou física</option>
+                        </select>
+                    </din>
+
+                    <h3>Resultado para "Fone Bluethooth"</h3>
+                    <h4>12 ofertas encontradas</h4>
+
+
+                    <h3>Fone de Ouvido Bluethooth<br>
+                        JBL Tune520bt</h3>
+                    <p>4,8(2.341 avaliações)</p>
+                    <p>Bluethoof 5.3</p>
+                    <p>som pure bass</p>
+                    <p>microfone integrado</p>
+
+                    <div class="flexbox">
+                        <div class="product-list">
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/150" alt="Produto 1">
+                                <h3>Magalu</h3>
+                                <p>R$ 189,90</p>
+                            </div>
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/150" alt="Produto 2">
+                                <h3>Loja Centro</h3>
+                                <p>R$ 209,90</p>
+                            </div>
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/150" alt="Produto 3">
+                                <h3>Amazon</h3>
+                                <p>R$ 229,90</p>
+                            </div>
+
+                            <h2>Melhor oferta encontrada</h2>
+                            <p>Com base em 11 ofertas,encontramos a melhor oferta para você</p>
+                            <h1>se fosse scam, tá teria perdido tudo</h1>
+
+                            <div>
+                                <h2>Fone de ouvido Bluethooth<br>
+                                    JBL Tune 50BT</h2>
+                                <p>4,8(2.341 avaliações)</p>
+                                <p>R$ 189,90<br>
+                                    na Magazine Luiza</p>
+
+                                <p>Você economizou<br>
+                                    R$100,00<br>
+                                    Em relação á maior oferta
+                                <p>
+
+                                <p>online
+                                <p>
+                                <p>Frete grátis para todo o Brasil
+                                <p></p>
+                                <button type="button">ver oferta</button>
+
+                                <h3>Outras ofertas do mesmos produto</h3>
+
+                                <ul>
+                                    <li>Amazon<br>
+                                        R$209,90</li>
+                                    <p>online
+                                    <p>
+                                    <p>Frete grátis
+                                    <p>
+                                        <button class="button">ver oferta</button>
+                                        <li>Loja Centro<br>
+                                            R$229,90</li>
+                                    <p>online
+                                    <p>
+                                    <p>Frete grátis
+                                    <p>
+                                        <button class="button">ver oferta</button>
+                                        <li>Kabum<br>
+                                            R$234,90</li>
+                                    <p>online
+                                    <p>
+                                    <p>Frete grátis
+                                    <p>
+                                        <button class="button">ver oferta</button>
+                                </ul>
+
+                            </div>
+                        </div>
+                </main>
+
+
+            </section>
+        </main>
+
+        <footer>
+        </footer>
+    </body>
 
 </html>
