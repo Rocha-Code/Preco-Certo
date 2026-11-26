@@ -1,175 +1,288 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>PreçoCerto</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreçoCerto</title>
 
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    </head>
-    <body>
-        <header>
-            <img src="./img/logo-preco-certo.jpg" alt="">
-            <nav>
-                <a href="Comparador">Comparador</a>
-                <a href="início">início</a>
-                <a href="Novo preço">Novo preço</a>
-                <a href="Meu perfil">Meu perfil</a>
-            </nav>
-            <div class="header-icons">
-                <button id="icon-lupa"><i class="fa-solid fa-magnifying-glass"></i></button>
-                <button id="icon-user"><i class="fa-solid fa-circle-user icon-user-color"></i></button>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <img src="./img/logo-preco-certo.jpg" alt="PreçoCerto">
+        <nav>
+            <a href="#comparador">Comparador</a>
+            <a href="#inicio" class="ativo">Início</a>
+            <a href="#novo-preco">Novo preço</a>
+            <a href="#perfil">Meu perfil</a>
+        </nav>
+        <div class="header-icons">
+            <button id="icon-lupa" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <button id="icon-user" aria-label="Meu perfil"><i class="fa-solid fa-circle-user icon-user-color"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section class="home" id="inicio">
+            <div class="home-superior">
+                <h1>
+                    <span class="h2-verde">Compare preços.</span><br>
+                    <span class="h2-amarelo">Faça escolhas<br>inteligentes.</span>
+                </h1>
+                <p>Encontre os melhores preços e ofertas perto de você</p>
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Busque um produto ou estabelecimento">
+                    <button id="comparar-preco-btn">Comparar preços <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
             </div>
-        </header>
+            <ul class="home-inferior">
+                <li>
+                    <i class="fa-solid fa-tag"></i>
+                    <p>Todas as lojas em<br>um só lugar</p>                    
+                </li>
+                <li>
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <p>Compare preços<br>online e em lojas físicas</p>
+                </li>
+                <li>                        
+                    <i class="fa-solid fa-location-dot"></i>
+                    <p>Economize tempo<br>e dinheiro</p>
+                </li>
+                <li>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p>Informações confiáveis<br>e sempre atualizadas</p>
+                </li>
+            </ul>
+        </section>
 
-        <main>
-            <section class="home">
-                <div class="home-superior">
-                    <h2><span class="h2-verde">Compare preços.</span><br><span class="h2-amarelo">Faça escolhas<br>inteligentes.</span></h2>
-                    <p>Encontre os melhores preços e ofertas perto de você</p>
-                    <div class="search-bar-container">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" placeholder="Busque um produto ou estabelecimento">
-                        <button id="comparar-preco-btn">Comparar preços<i class="fa-solid fa-arrow-right"></i></button>
+        <!-- CATEGORIAS -->
+        <section class="home-categoria">
+            <div class="categoria-topo">
+                <h3>Explore por categoria</h3>
+                <a href="#categorias">Ver todas as categorias <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <ul>
+                <li>
+                    <p><span>Eletrônicos</span><br>Celulares, notebooks,<br>fones e muito mais</p>
+                    <img src="./img/categoria-eletronicos.png" alt="Notebook">
+                </li>
+                <li>
+                    <p><span>Casa</span><br>Móveis, decoração,<br>eletrodomésticos</p>
+                    <img src="./img/categoria-casa.png" alt="Poltrona">
+                </li>
+                <li>
+                    <p><p><span>Moda</span><br>Roupas, tênis,<br>acessórios</p>
+                    <img src="./img/categoria-moda.png" alt="Tênis">
+                </li>
+                <li>
+                    <p><p><span>Mercado</span><br>Alimentos, bebidas,<br>higiene e limpeza</p>
+                    <img src="./img/categoria-mercado.png" alt="Produtos de limpeza">
+                </li>
+            </ul>
+        </section>
+
+        <!-- COMPARE PREÇOS -->
+        <section class="compare" id="comparador">
+            <h2>Compare preços</h2>
+            <p>Encontre o melhor preço em diferentes lojas, online ou perto de você</p>
+
+            <form action="search" method="get">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="query" placeholder="Fone Bluetooth" required>
+                <button type="submit" aria-label="Pesquisar"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+
+            <div class="filtros">
+                <select>
+                    <option>Categoria</option>
+                </select>
+                <select>
+                    <option>Loja</option>
+                </select>
+                <select>
+                    <option>Online ou física</option>
+                </select>
+            </div>
+
+            <div class="resultado-topo">
+                <h3>Resultado para "Fone Bluetooth".</h3>
+                <h4>12 ofertas encontradas</h4>
+            </div>
+
+            <div class="flexbox">
+                <div class="produto-info">
+                    <img src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                    <div>
+                        <h3>Fone de ouvido Bluetooth<br>JBL Tune 520BT</h3>
+                        <p>4,8 (2.341 avaliações)</p>
+                        <p>Bluetooth 5.3</p>
+                        <p>Até 57h de bateria</p>
+                        <p>Som Pure Bass</p>
+                        <p>Microfone integrado</p>
                     </div>
                 </div>
-                <div class="home-inferior">
-                    <p>todas as lojas em<br>um so lugar</p>
-                    <p>compare preços online e em lojas físicas<br></p>
-                    <p>Economize tempo<br>e dinheiro</p>
-                    <p>informações confiáveis<br>e sempre atualizadas</p>
-                    <h3>Explore por categoria<h3>
-                    <ul>
-                        <li>Eletrônicos
-                            <p>celulares, notebooks<br>fones e muito mais</p>
-                        </li>
-                        <li>Casa
-                            <p>móveis, decoração<br>eletrodomésticos</p>
-                        </li>
-                        <li>Moda
-                            <p>roupas, tênis<br>acessórios</p>
-                        </li>
-                        <li>Mercado
-                            <p>alimentos, bebidas<br>higiene e limpeza</p>
-                        </li>
-                    </ul>
+
+                <div class="product-list">
+                    <div class="product-item">
+                        <span class="tag">Melhor preço</span>
+                        <img src="./img/logo-magalu.png" alt="Magalu">
+                        <p>Online</p>
+                        <p>R$ 189,90</p>
+                        <button type="button">Ver oferta</button>
+                    </div>
+                    <div class="product-item">
+                        <img src="./img/logo-loja-centro.png" alt="Loja Centro">
+                        <p>Loja física<br>2,3km de você</p>
+                        <p>R$ 209,90</p>
+                        <button type="button">Ver oferta</button>
+                    </div>
+                    <div class="product-item">
+                        <img src="./img/logo-amazon.png" alt="Amazon">
+                        <p>Online</p>
+                        <p>R$ 229,90</p>
+                        <button type="button">Ver oferta</button>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- MELHOR OFERTA -->
+        <section class="melhor-oferta" id="novo-preco">
+            <div class="melhor-oferta-topo">
+                <div>
+                    <h2>Melhor oferta encontrada</h2>
+                    <p>Com base em 11 ofertas, encontramos o melhor preço para você.</p>
                 </div>
-                <main>
-                    <h2>Compare Preços</h2>
-                    <p>Encontre o melhor preço em diferentes lojas, online ou perto de você</p>
+                <div class="selo-economia">
+                    <p>Você economizou<br>R$ 100,00<br>em relação à maior oferta</p>
+                </div>
+            </div>
 
-                    <form action="search" method="get">
-                        <input type="text" name="query" placeholder="Fone Bluethoof" required>
-                        <button type="submit">Pesquisar</button>
-                    </form>
-                    <din class="filtros">
-                        <select>
-                            <option>categoria</option>
-                        </select>
+            <div class="oferta-destaque">
+                <img src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                <div class="oferta-detalhes">
+                    <span class="tag">Melhor preço</span>
+                    <h3>Fone de ouvido Bluetooth<br>JBL Tune 520BT</h3>
+                    <p>4,8 (2.341 avaliações)</p>
+                    <p class="preco">R$ 189,90</p>
+                    <p>na <a href="#">Magazine Luiza</a></p>
+                    <p>Online</p>
+                    <p>Frete grátis para todo o Brasil</p>
+                </div>
+                <div class="oferta-acao">
+                    <button type="button">Ver oferta</button>
+                    <p>Atualizado em 01/11/2026</p>
+                </div>
+            </div>
 
-                        <select>
-                            <option>Loja</option>
-                        </select>
+            <h3>Outras ofertas do mesmo produto</h3>
 
-                        <select>
-                            <option>online ou física</option>
-                        </select>
-                    </din>
+            <ul class="outras-ofertas">
+                <li>
+                    <img src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                    <h4>Amazon</h4>
+                    <p class="preco">R$ 209,90</p>
+                    <p>Online</p>
+                    <p>Frete grátis</p>
+                    <button type="button" class="button">Ver oferta</button>
+                </li>
+                <li>
+                    <img src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                    <h4>Loja Centro</h4>
+                    <p class="preco">R$ 229,90</p>
+                    <p>Loja física</p>
+                    <p>Frete grátis</p>
+                    <button type="button" class="button">Ver oferta</button>
+                </li>
+                <li>
+                    <img src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                    <h4>Kabum</h4>
+                    <p class="preco">R$ 234,90</p>
+                    <p>Online</p>
+                    <p>Frete grátis</p>
+                    <button type="button" class="button">Ver oferta</button>
+                </li>
+            </ul>
+        </section>
+    </main>
 
-                    <h3>Resultado para "Fone Bluethooth"</h3>
-                    <h4>12 ofertas encontradas</h4>
+    <footer>
+         <h2>Cadastre um preço</h2>
+    <p>Ajude a comunidade a encontrar as melhoers ofertas!<br>
+    Compartilhe um preço que você encontrou em uma loja online ou física</p>
 
+    <form action="search" method="get">
+        <h3>Produto</h3>
+        <input type="search" name="q" placeholder="Ex: Fone de ouvido Bluetooth JBL Tune 50BT">
+    </form>
 
-                    <h3>Fone de Ouvido Bluethooth<br>
-                        JBL Tune520bt</h3>
-                    <p>4,8(2.341 avaliações)</p>
-                    <p>Bluethoof 5.3</p>
-                    <p>som pure bass</p>
-                    <p>microfone integrado</p>
+    <form action="search" method="get">
+        <h3>Categoria</h3>
+        <input type="search" name="q" placeholder="Selecione uma categoria">
+    </form>
 
-                    <div class="flexbox">
-                        <div class="product-list">
-                            <div class="product-item">
-                                <img src="https://via.placeholder.com/150" alt="Produto 1">
-                                <h3>Magalu</h3>
-                                <p>R$ 189,90</p>
-                            </div>
-                            <div class="product-item">
-                                <img src="https://via.placeholder.com/150" alt="Produto 2">
-                                <h3>Loja Centro</h3>
-                                <p>R$ 209,90</p>
-                            </div>
-                            <div class="product-item">
-                                <img src="https://via.placeholder.com/150" alt="Produto 3">
-                                <h3>Amazon</h3>
-                                <p>R$ 229,90</p>
-                            </div>
+    <form action="search" method="get">
+        <h3>Preço</h3>
+        <input type="search" name="q" placeholder="Ex:R$ 125,00">
+    </form>
+    
+    <form action="search" method="get">
+        <h3>Estabelecimento</h3>
+        <input type="search" name="q" placeholder="Ex: Magazine Luiza, Amazon...">
+    </form> 
 
-                            <h2>Melhor oferta encontrada</h2>
-                            <p>Com base em 11 ofertas,encontramos a melhor oferta para você</p>
-                            <h1>se fosse scam, tá teria perdido tudo</h1>
+    <h3>Tipo de loja</h3>
 
-                            <div>
-                                <h2>Fone de ouvido Bluethooth<br>
-                                    JBL Tune 50BT</h2>
-                                <p>4,8(2.341 avaliações)</p>
-                                <p>R$ 189,90<br>
-                                    na Magazine Luiza</p>
+        <input type="radio" name="q" value="(loja virtual)">
+        <label for="online">online (lojas virtuais)</label>
 
-                                <p>Você economizou<br>
-                                    R$100,00<br>
-                                    Em relação á maior oferta
-                                <p>
+        <input type="radio" name="q" value="(loja local)">
+        <label for="Física">Física (lojas local)</label>
 
-                                <p>online
-                                <p>
-                                <p>Frete grátis para todo o Brasil
-                                <p></p>
-                                <button type="button">ver oferta</button>
+        <form>
+            <h3>Localização ou link</h3>
+            <input type="search" name="q" placeholder="Ex:www.magazineluiza.com.br/pr...">
+        </form>
 
-                                <h3>Outras ofertas do mesmos produto</h3>
+        <button type="submit">Cadastrar preço</button>
 
-                                <ul>
-                                    <li>Amazon<br>
-                                        R$209,90</li>
-                                    <p>online
-                                    <p>
-                                    <p>Frete grátis
-                                    <p>
-                                        <button class="button">ver oferta</button>
-                                        <li>Loja Centro<br>
-                                            R$229,90</li>
-                                    <p>online
-                                    <p>
-                                    <p>Frete grátis
-                                    <p>
-                                        <button class="button">ver oferta</button>
-                                        <li>Kabum<br>
-                                            R$234,90</li>
-                                    <p>online
-                                    <p>
-                                    <p>Frete grátis
-                                    <p>
-                                        <button class="button">ver oferta</button>
-                                </ul>
+        <h2>Juntos por um<br>
+        preços mais justos.</h2>
 
-                            </div>
-                        </div>
-                </main>
+        <p>quanto mais pessoas colaboram,<br>
+        maiscompleta e útil fica para nossa base<br>
+        de preços para todos</p>
 
+        <p>Ajude outros<br>
+        consumidores</p>
 
-            </section>
-        </main>
+        <p>Cotribua com<br>
+        preços atualizados</p>
+
+        <p>Faça parte de uma<br>
+        comudnidade inteligente</p>
 
         <footer>
-        </footer>
-    </body>
+            <h2>Preço Certo.</h2>
+            <p>Compare preços, faça escolhas inteligentes</p>
+            <h3>2026 PreçoCerto.Projeto acadêmico.</h3>
+
+            <nav>
+            <a href="">Comparador</a>
+            <a href="">início</a>
+            <a href="">Novo preço</a>
+            <a href="">Meu perfil</a> 
+            </nav>
+    </footer>
+</body>
 
 </html>
