@@ -1,70 +1,108 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Conta</title>
-</head>
-<body>
-    <h2>PreçoCerto</h2>
-    <header>
-        <nav>
-            <a href="#Comparador">Comparador</a>
-            <a href="#início">início</a>
 
-            <div>
-                <button class="button">Entrar</button>
-                <button class="button">Cadastre-se</button>
-            </div>
+    <title>PreçoCerto - Login</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="img/logo.png" alt="PreçoCerto">
+        </div>
+
+        <nav>
+            <a href="#">Comparador</a>
+            <a href="#">Início</a>
         </nav>
+
+        <div class="botoes-login">
+            <a href="#">Entrar</a>
+            <a href="#">Cadastre-se</a>
+        </div>
+
     </header>
 
+
     <main>
-        <section class="Conta">
-        <h3>Crie sua conta</h3>
-        <p>Salve favoritos, acompanhe preços e<br>
-        organize seus gastos</p>
 
-        <h3>Seu nome completo</h3>
-        <form>
-           <input type="name" name="name" placeholder="nome completo" required>
-           <label for="Nome completo">Seu nome completo</label>
-        </form>
+        <section class="area-bem-vindo">
 
-         <h3>E-mail</h3>
-        <form>
-           <input type="email" name="email" placeholder="E-mail" required>
-           <label for="E-mail">Seu email</label>
-        </form>
+            <h1>Bem vindo de volta!</h1>
 
-         <h3>Senha</h3>
-        <form>
-           <input type="password" name="password" placeholder="Crie sua senha" minlenght="8"maxlenght="20"required>
-           <label for="password">Crie uma senha</label>
-        </form>
+            <div class="linha-amarela"></div>
 
-         <h3>Confirmar senha</h3>
-        <form>
-           <input type="password" name="password" placeholder="Confirmar senha" required>
-           <label for="Confirmar senha">Confirme sua senha</label>
-           <p>A senha deve ter pelo menos 8 caracteres, com letras e números</p>
-        </form>
-         
-        <div class="termos">
-            <input type="checkbox" id="aceitar">
-            <label for="aceitar">
-                Li e aceito os
-                <a href="#">termos de uso</a>
-                e a 
-                <a href="#">política de privacidade</a>
-            </label>
-        </div>
-        
-        <button class="button">Criar conta</button>
+            <p class="texto-bem-vindo">
+                Entre para acessar os seus favoritos e
+                acompanhar suas compras.
+            </p>
 
-        <p>Já tem uma conta?</p>
-        <a href="Entrar">
+
+            <form>
+
+                <div class="login-email">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email" id="email"
+                        placeholder="Seu email" required>
+
+                </div>
+
+
+                <div class="login-senha">
+
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password" id="senha"
+                        placeholder="Digite sua senha" required>
+
+                </div>
+
+
+                <a href="#" class="esqueceu-senha">
+                    Esqueceu sua senha?
+                </a>
+
+
+                <button type="submit">
+                    Entrar
+                </button>
+
+            </form>
+
+
+            <p class="cadastro">
+                Ainda não tem conta?
+
+                <a href="">Cadastre-se.</a>
+            </p>
+
+
+            <button class="botao-sem-login" type="button">
+                Continuar sem login
+            </button>
+
+        </section>
+
+
+        <section class="imagem-login">
+
+            <img src="" 
+            alt="Ilustração de produtos e sacola de compras">
+
+        </section>
 
     </main>
+
 </body>
 </html>

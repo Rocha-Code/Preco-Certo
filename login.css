@@ -1,0 +1,271 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #edf6f3;
+    color: #17352e;
+}
+
+/* CABEÇALHO */
+
+header {
+    width: 100%;
+    height: 70px;
+    background-color: #ffffff;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.logo img {
+    width: 280px;
+    height: 52px;
+}
+
+/* NAVEGAÇÃO */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00845d;
+}
+
+/* BOTÕES DO CABEÇALHO */
+
+.botoes-login {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.botoes-login a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.botoes-login a:first-child {
+    background-color: #007b57;
+    color: white;
+}
+
+.botoes-login a:first-child:hover {
+    background-color: #005f43;
+}
+
+.botoes-login a:last-child {
+    border: 1px solid #cccccc;
+    color: #007b57;
+    background-color: white;
+}
+
+.botoes-login a:last-child:hover {
+    background-color: #e5f4ed;
+}
+
+/* ÁREA PRINCIPAL */
+
+main {
+    width: 100%;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* ÁREA DE BOAS-VINDAS */
+
+.area-bem-vindo {
+    width: 45%;
+    max-width: 450px;
+}
+
+.area-bem-vindo h1 {
+    font-size: 32px;
+    color: #000;
+    font-weight: bolder;
+}
+
+/* LINHA AMARELA */
+
+.linha-amarela {
+    width: 75px;
+    height: 9px;
+    background-color: #ffca32;
+    border-radius: 20px;
+    margin: 8px 0 15px;
+}
+
+/* TEXTO DE BOAS-VINDAS */
+
+.texto-bem-vindo {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 25px;
+}
+
+/* FORMULÁRIO */
+
+.area-bem-vindo form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* CAMPOS DE E-MAIL E SENHA */
+
+.login-email,
+.login-senha {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.login-email label,
+.login-senha label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.login-email input,
+.login-senha input {
+    width: 100%;
+    height: 38px;
+    padding: 0 13px;
+    border: 1px solid #d1d8d5;
+    border-radius: 7px;
+    outline: none;
+    background-color: #ffffff;
+
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.login-email input:focus,
+.login-senha input:focus {
+    border-color: #00845d;
+    box-shadow: 0 0 4px #00845d40;
+}
+
+/* ESQUECEU A SENHA */
+
+.esqueceu-senha {
+    align-self: flex-end;
+    margin-top: -10px;
+    margin-bottom: 25px;
+
+    color: #00845d;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.esqueceu-senha:hover {
+    text-decoration: underline;
+}
+
+/* BOTÃO ENTRAR */
+
+.area-bem-vindo form button {
+    width: 100%;
+    height: 42px;
+
+    background-color: #007b57;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.area-bem-vindo form button:hover {
+    background-color: #005f43;
+}
+
+/* CADASTRO */
+
+.cadastro {
+    text-align: center;
+    font-size: 12px;
+    margin: 18px 0 25px;
+}
+
+.cadastro a {
+    color: #00845d;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.cadastro a:hover {
+    text-decoration: underline;
+}
+
+/* CONTINUAR SEM LOGIN */
+
+.botao-sem-login {
+    width: 100%;
+    height: 40px;
+
+    background-color: transparent;
+    color: #007b57;
+
+    border: 1px solid #00845d;
+    border-radius: 7px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-sem-login:hover {
+    background-color: #d9eee6;
+}
+
+/* IMAGEM DE LOGIN */
+
+.imagem-login {
+    width: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagem-login img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}
