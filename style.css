@@ -715,7 +715,7 @@ header nav a:hover {
 
 .cadastro {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     padding: 60px;
     gap: 40px;
     background-color: #EAF8EF;
@@ -826,6 +826,7 @@ header nav a:hover {
 .cadastro-direita {
     flex: 1;
     padding-top: 100px;
+    align-items: center;
 }
 
 .cadastro-direita h2 {
