@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #EAF8EF;
+    color: #111827;
+}
+
+/* Header */
+header {
+    height: 90px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+header img {
+    height: 48px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+header nav a {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f2937;
+    transition: color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #00734F;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 10px;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-icons button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #1f2937;
+}
+
+/* Container principal */
+.pagina-perfil {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 40px 60px 64px;
+}
+
+.meu-perfil h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0b132b;
+}
+
+.meu-perfil > p {
+    color: #4b5563;
+    margin-top: 4px;
+    margin-bottom: 28px;
+    font-size: 15px;
+}
+
+/* Linha 1: Favoritos e Recentes */
+.meus {
+    display: flex;
+    gap: 28px;
+    width: 100%;
+}
+
+.favoritos,
+.recentes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.card-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.card-titulo i {
+    font-size: 20px;
+    color: #00734F;
+}
+
+.card-titulo h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.favoritos ul,
+.recentes ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.favoritos ul li,
+.recentes ul li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    background-color: #f8faf9;
+    border: 1px solid #eef2f0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    gap: 16px;
+}
+
+.favoritos ul li img,
+.recentes ul li img,
+.lista-compras li img {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.li-superior {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nome-item {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.preco-item {
+    font-size: 15px;
+    font-weight: 700;
+    color: #00734F;
+}
+
+.sub-info {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.btn-ver-oferta {
+    margin-left: auto;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #00734F;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid #00734F;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-ver-oferta:hover {
+    background-color: #00734F;
+    color: #fff;
+}
+
+.seta-recente {
+    margin-left: auto;
+    color: #6b7280;
+    font-size: 16px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.recentes ul li:hover .seta-recente {
+    transform: translateX(4px);
+    color: #00734F;
+}
+
+/* Linha 2: Histórico de compras e Resumo financeiro */
+.financeiro {
+    display: flex;
+    gap: 28px;
+    margin-top: 28px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.historico-compras,
+.resumo-financeiro {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.historico-compras-header-esquerda p {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 2px;
+}
+
+.historico-compras-header-esquerda .card-titulo {
+    margin-bottom: 0;
+}
+
+.btn-registrar-compra {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #00734F;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid #00734F;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-registrar-compra:hover {
+    background-color: #00734F;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 115, 79, 0.2);
+}
+
+.btn-registrar-compra:active {
+    transform: scale(0.98);
+}
+
+.lista-compras {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lista-compras li {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: #f8faf9;
+    border: 1px solid #eef2f0;
+}
+
+.compra-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.data-compra {
+    margin-left: auto;
+    font-size: 13px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Resumo financeiro */
+.resumo-corpo {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 8px 0 20px;
+    flex: 1;
+}
+
+.total-gastos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 170px;
+}
+
+.total-gastos span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.total-gastos strong {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00734F;
+}
+
+.categorias-lista {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.categoria-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.categoria-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.categoria-topo span {
+    font-weight: 600;
+    color: #374151;
+}
+
+.categoria-topo strong {
+    color: #111827;
+}
+
+.barra {
+    width: 100%;
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Proporção baseada em R$ 189,90 e R$ 149,90 sobre R$ 339,80 */
+.progresso-eletronicos {
+    width: 56%;
+    height: 100%;
+    background-color: #00734F;
+    border-radius: 999px;
+}
+
+.progresso-moda {
+    width: 44%;
+    height: 100%;
+    background-color: #10b981;
+    border-radius: 999px;
+}
+
+.resumo-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.dica-box {
+    flex: 1;
+    background-color: #fef9e7;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dica-box i {
+    color: #eab308;
+    font-size: 15px;
+}
+
+.btn-dicas-economia {
+    background-color: #00734F;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-dicas-economia:hover {
+    background-color: #015c40;
+}
+
+/* Seção Educação Financeira */
+.educacao-financeira {
+    margin-top: 44px;
+}
+
+.educacao-financeira h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0b132b;
+}
+
+.educacao-financeira > p {
+    font-size: 14px;
+    color: #4b5563;
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+.guias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.guia {
+    background-color: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tag-guia {
+    width: fit-content;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.guia-badge {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.planejamento-badge {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.credito-badge {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.guia h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+}
+
+.guia p {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.link-dica {
+    margin-top: auto;
+    text-decoration: none;
+    color: #00734F;
+    font-size: 13.5px;
+    font-weight: 700;
+    width: fit-content;
+}
+
+.link-dica:hover {
+    text-decoration: underline;
+}

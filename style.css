@@ -45,25 +45,53 @@ header nav a:hover {
     transition: 0.2s ease;
 }
 
-.header-icons {
+.header-buttons {
     display: flex;
     flex-direction: row;
     gap: 40px;
 }
 
-#icon-lupa {
-    font-size: 25px;
-    background: none;
-    border: none;
-    cursor: pointer;
+.button-cadastrar,
+.button-entrar {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 22px;
+    border-radius: 7px;
+    transition: 0.3s;
 }
 
-#icon-user {
-    font-size: 40px;
-    background: none;
-    border: none;
-    color: #00734F;
-    cursor: pointer;
+.button-cadastrar {
+    background-color: #ffffff;
+    color: #007b57;
+    border: 1px solid #00845d;
+}
+
+.button-cadastrar:hover {
+    background-color: #e5f4ed;
+    border-color: #005f43;
+    color: #005f43;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 123, 87, 0.15);
+}
+
+.button-entrar {
+    background-color: #007b57;
+    color: #ffffff;
+    border: 1px solid #007b57;
+}
+
+.button-entrar:hover {
+    background-color: #005f43;
+    border-color: #005f43;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 123, 87, 0.3);
+}
+
+.button-entrar:active,
+.button-cadastrar:active {
+    transform: translateY(0);
+    box-shadow: none;
 }
 
 .home {
@@ -220,12 +248,182 @@ header nav a:hover {
     border-radius: 12px;
     height: 150px;
     width: 270px;
-    padding: 20px;
+    padding: 20px 0px 20px 20px;
     font-size: 13px;
+}
+
+.home-categoria li img{
+    margin-left: auto;
 }
 
 .home-categoria li span{
     font-weight: 600;
+}
+
+/* ===== CATÁLOGO ===== */
+.catalogo {
+    padding: 60px;
+}
+
+.catalogo-topo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+.catalogo-topo::after {
+    content: "";
+    flex: 1; /* estica a linha até o fim da linha */
+    height: 3px;
+    border-radius: 999px;
+    background-color: #0d7a43;
+}
+
+.catalogo-topo h2 {
+    font-size: 40px;
+    font-weight: 700;
+    color: #00734F;
+    margin-bottom: 8px;
+}
+
+.catalogo-topo p {
+    font-size: 14px;
+    color: #555;
+}
+
+.catalogo-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.catalogo-vazio {
+    display: none;
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    padding: 40px 0;
+}
+
+/* ===== CARD ===== */
+.card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #dde7e1;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Espaço reservado para a futura imagem do produto */
+.card-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 180px;
+    background: #e8f6ee;
+    color: #00734F;
+    font-size: 48px;
+}
+
+.card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding: 16px;
+}
+
+.card-info .categoria {
+    font-size: 12px;
+    color: #777;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111;
+    word-break: break-word;
+}
+
+.card-info .preco {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00734F;
+}
+
+.card-info .loja {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #333;
+}
+
+.btn-oferta {
+    margin-top: auto;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: #00734F;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+
+.btn-oferta:hover {
+    background: #005a3d;
+}
+
+.catalogo::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 40px;
+    border-radius: 999px;
+    background-color: #0d7a43;
+}
+
+.importar{
+    margin-top: 30px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #bbb;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.importar-texto{
+    display: flex;
+    flex-direction: column;
+}
+
+.importar-btn{
+    display: flex;
+    flex-direction: row;
+}
+
+.importar h3{
+    font-size: 20px;
+}
+
+#input-planilha{
+    border: none;
+    
 }
 
 /*--------------------SECTION COMPARE--------------------*/
@@ -805,6 +1003,13 @@ header nav a:hover {
     accent-color: #00734F;
 }
 
+.card-imagem img {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    object-fit: cover;
+}
+
 .btn-cadastrar {
     grid-column: 1 / -1;
     padding: 16px;
@@ -824,28 +1029,35 @@ header nav a:hover {
 }
 
 .cadastro-direita {
-    flex: 1;
+    min-height: 10vh;
+    display: flex;
+    flex-direction: column;
     padding-top: 100px;
     align-items: center;
+    background-image: url("./img/painel-verde.png");
+    background-repeat:no-repeat;
+    background-position: center;
+    background-size: contain;
+    aspect-ratio: 400 / 250;
 }
 
 .cadastro-direita h2 {
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 700;
     color: #00734F;
-    margin-bottom: 20px;
+    margin-bottom: 50px;
 }
 
 .cadastro-direita > p {
-    font-size: 14px;
+    font-size: 20px;
 }
 
 .beneficios {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    gap: 20px;
-    margin-top: 70px;
+    gap: 200px;
+    margin-top: 50px;
     list-style: none;
     text-align: center;
 }
@@ -854,11 +1066,15 @@ header nav a:hover {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 20px;
+    font-size: 20px;
+    background-color: #b1d4c9;
+    border-radius: 10px;
+    padding: 10px;
 }
 
 .beneficios p {
-    font-size: 11px;
+    font-size: 16px;
 }
 
 .beneficios i {
@@ -912,3 +1128,4 @@ footer nav a:hover {
     margin-top: 20px;
     font-size: 18px;
 }
+

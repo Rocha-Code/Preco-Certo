@@ -3,182 +3,212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="meu-perfil.css">
     <title>Meu perfil</title>
 </head>
 <body>
-    <h1>Preço Certo</h1>
     <header>
+        <img src="img/Preço certo.png" alt="Logo Preço Certo">
         <nav>
-            <a href="#Início">Início</a>
-            <a href="#Comparador">Comparador</a>
-            <a href="#Novo preço">Novo preço</a>
-            <a href="#Meu Perfil">Meu Perfil</a>
-             <div class="header-icons">
-                <button id="icon-lupa"><i class="fa-solid fa-magnifyin"></i>
-                <button id="icon-user"><i class="fa-solid fa-cicle-us"></i>
-             </div>
+            <a href="index.html">Home</a>
+            <a href="index.html#comparador">Comparar preços</a>
+            <a href="index.html#cadastrar-produto">Novo produto</a>
+            <div class="header-icons">
+            </div>
         </nav>
-        
     </header>
 
-    <main>
-        <section class="Meu Perfil"></section>
-        <p>Suas compras e preferências em um só lugar</p>
+    <main class="pagina-perfil">
+        <section class="meu-perfil">
+            <h1>Meu Perfil</h1>
+            <p>Suas compras e preferências em um só lugar</p>
 
-        <div class="Perfil-superior"></div>
-        <h2>Meus favoritos</h2>
-        
-        
-        <img src="img/Headphone preto sem fio.png" alt="Headphone">
-        <form action="search" method="get">
-            <h3>Fone de ouvido Bluethooth JBL<br>
-            R$ 189,90</h3>
-            <button type="submit">Ver oferta</button>
-        </form>
-
-        
-            <img src="img/Tênis.png" alt="Tênis">
-           <form action="search" method="get">
-            <h3>Tênis casual unissex<br>
-            R$ 149,90</h3>
-            <button type="submit">Ver oferta</button>
-        </form>
-
-        
-            <img src="img/Smartphone.png" alt="Smartphone">
-           <form action="search" method="get">
-            <h3>Smartphone 128 GB<br>
-            R$ 1.299,00</h3>
-            <button type="submit">Ver oferta</button>
-        </form>
-
-        <section class="recentes"></section>
-        <h2>Vizualizados recentemente</h2>
-
-        <div class="produto">
-        </div>
-
-        <div class="produto-info">
-            <h3>Fone de ouvido JBL Bluethooth</h3>
-            <p>vizualizado em 26 de jan. de 2025</p>
-            
-            <img src="img/Headphone preto sem fio.png" alt="Fone">
-
-            <a href="#" class="seta"></a>
-
-        <div class="produto">
-             <h3>Tênis casual unissex</h3>
-            <p>vizualizado em 25 de jan. de 2025</p>
-            
-            <img src="img/Tênis.png" alt="Tênis">
-
-            <a href="#" class="seta"></a>
-
-        </div>
-
-        <div class="produto-info"></div>
-             <h3>Smartphone 128 GB</h3>
-            <p>vizualizado em 24 de jan. de 2025</p>
-            
-            <img src="img/Smartphone.png" alt="Smartphone">
-
-              <a href="#" class="seta"></a>
-        </div>
-
-    <div class="Perfil-inferior">
-        <h2>Histórico de compras</h2>
-        <p>Compras registradas por você</p>
-        <button class="submit">+Registrar compra</button>
-
-        <form action="search" method="get">
-            <h3>Fone Bluethooth<br>
-            R$ 189,90</h3>
-            <p>26 de jan. de 2025</p>
-
-            <form action="search" method="get">
-                <h3>Tênis casual unissex<br>
-                R$149,90</h3>
-                <p>20 de jan. de 2026</p>
-
-                <section class="resumo"></section>
-                <h2>Meu resulmo financeiro</h2>
-                 
-                <div class="total-gastos">
-                    <p>Gastos registrados no mês</p>
-                    <h3>R$339,80</h3>
+            <div class="meus">
+                <div class="favoritos">
+                    <div class="card-titulo">
+                        <i class="fa-regular fa-heart"></i>
+                        <h2>Meus favoritos</h2>
+                    </div>
+                    <ul>
+                        <li>
+                            <img src="img/Headphone preto sem fio.png" alt="Fone de Ouvido JBL Bluetooth">
+                            <div class="li-superior">
+                                <span class="nome-item">Fone de Ouvido JBL Bluetooth</span>
+                                <span class="preco-item">R$ 189,90</span>
+                            </div>
+                            <button type="button" class="btn-ver-oferta">Ver oferta</button>
+                        </li>
+                        <li>
+                            <img src="img/Tênis.png" alt="Tênis casual unissex">
+                            <div class="li-superior">
+                                <span class="nome-item">Tênis casual unissex</span>
+                                <span class="preco-item">R$ 149,90</span>
+                            </div>
+                            <button type="button" class="btn-ver-oferta">Ver oferta</button>
+                        </li>
+                        <li>
+                            <img src="img/Smartphone.png" alt="Smartphone 128 GB">
+                            <div class="li-superior">
+                                <span class="nome-item">Smartphone 128 GB</span>
+                                <span class="preco-item">R$ 1.299,00</span>
+                            </div>
+                            <button type="button" class="btn-ver-oferta">Ver oferta</button>
+                        </li>
+                    </ul>
                 </div>
-                  
-                <div class="categoria">
-                    <div class="categoria-topo">
-                        <span>Eletrônicos</span>
-                        <span>R$189,90</span>
 
-                        <div class="barra">
-                        <div class="progesso-eletrônicos"></div>
+                <div class="recentes">
+                    <div class="card-titulo">
+                        <i class="fa-regular fa-clock"></i>
+                        <h2>Visualizados recentemente</h2>
+                    </div>
+                    <ul>
+                        <li>
+                            <img src="img/Headphone preto sem fio.png" alt="Fone de Ouvido JBL Bluetooth">
+                            <div class="li-superior">
+                                <span class="nome-item">Fone de Ouvido JBL Bluetooth</span>
+                                <span class="sub-info">Visualizado em 26 de jan. de 2025</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right seta-recente"></i>
+                        </li>
+                        <li>
+                            <img src="img/Tênis.png" alt="Tênis casual unissex">
+                            <div class="li-superior">
+                                <span class="nome-item">Tênis casual unissex</span>
+                                <span class="sub-info">Visualizado em 25 de jan. de 2025</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right seta-recente"></i>
+                        </li>
+                        <li>
+                            <img src="img/Smartphone.png" alt="Smartphone 128 GB">
+                            <div class="li-superior">
+                                <span class="nome-item">Smartphone 128 GB</span>
+                                <span class="sub-info">Visualizado em 24 de jan. de 2025</span>
+                            </div>
+                            <i class="fa-solid fa-angle-right seta-recente"></i>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-                        <div class="categoria">
-                            <div class="categoria-baixo">
+        <section class="financeiro">
+            <div class="historico-compras">
+                <div class="historico-header">
+                    <div class="historico-compras-header-esquerda">
+                        <div class="card-titulo">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <h2>Histórico de compras</h2>
+                        </div>
+                        <p>Compras registradas por você.</p>
+                    </div>
+                    <div class="historico-compras-header-direita">
+                        <button type="button" class="btn-registrar-compra">+ Registrar compra</button>
+                    </div>
+                </div>
+
+                <ul class="lista-compras">
+                    <li>
+                        <img src="img/Headphone preto sem fio.png" alt="Fone Bluetooth">
+                        <div class="compra-info">
+                            <span class="nome-item">Fone Bluetooth</span>
+                            <span class="preco-item">R$ 189,90</span>
+                        </div>
+                        <span class="data-compra">
+                            <i class="fa-regular fa-calendar"></i> 26 de jan. de 2025
+                        </span>
+                    </li>
+                    <li>
+                        <img src="img/Tênis.png" alt="Tênis casual">
+                        <div class="compra-info">
+                            <span class="nome-item">Tênis casual</span>
+                            <span class="preco-item">R$ 149,90</span>
+                        </div>
+                        <span class="data-compra">
+                            <i class="fa-regular fa-calendar"></i> 20 de jan. de 2025
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="resumo-financeiro">
+                <div class="card-titulo">
+                    <i class="fa-solid fa-gear"></i>
+                    <h2>Meu resumo financeiro</h2>
+                </div>
+
+                <div class="resumo-corpo">
+                    <div class="total-gastos">
+                        <span>Gastos registrados no mês</span>
+                        <strong>R$ 339,80</strong>
+                    </div>
+
+                    <div class="categorias-lista">
+                        <div class="categoria-item">
+                            <div class="categoria-topo">
+                                <span>Eletrônicos</span>
+                                <strong>R$ 189,90</strong>
+                            </div>
+                            <div class="barra">
+                                <div class="progresso-eletronicos"></div>
+                            </div>
+                        </div>
+
+                        <div class="categoria-item">
+                            <div class="categoria-topo">
                                 <span>Moda</span>
-                                <span>R$149,90</span>
-
-                                <div class="barra">
-                                <div class="progesso-Moda"></div>
-
-
-                                <div class="resumo-roda">
-                                    <p>Dica:Compare preços antes de comprar</p>
-
-                                    <a href="#" class="botão-dicas">
-                                        Ver dicas de economia
-                                    </a>
-                                </div>
-                                
-                               
+                                <strong>R$ 149,90</strong>
+                            </div>
+                            <div class="barra">
+                                <div class="progresso-moda"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </form>
-        </div>
 
+                <div class="resumo-rodape">
+                    <div class="dica-box">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Dica: compare preços antes de comprar.</span>
+                    </div>
+                    <a href="#" class="btn-dicas-economia">
+                        Ver dicas de economia <i class="fa-solid fa-angle-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <section class="educacao-financeira">
+            <h2>Educação financeira</h2>
+            <p>Dicas rápidas para comprar melhor e gastar com mais consciência.</p>
+
+            <div class="guias-grid">
+                <article class="guia">
+                    <span class="tag-guia guia-badge">Guia</span>
+                    <h3>Como comparar preços sem cair em armadilhas</h3>
+                    <p>Veja o que olhar além do valor: frete, parcelas e prazo de entrega.</p>
+                    <a href="#" class="link-dica">Ler dica</a>
+                </article>
+
+                <article class="guia">
+                    <span class="tag-guia planejamento-badge">Planejamento</span>
+                    <h3>Organize suas compras do mês</h3>
+                    <p>Monte uma lista, defina um teto de gasto e evite compras por impulso.</p>
+                    <a href="#" class="link-dica">Ler dica</a>
+                </article>
+
+                <article class="guia">
+                    <span class="tag-guia credito-badge">Crédito</span>
+                    <h3>Parcelar vale a pena?</h3>
+                    <p>Entenda quando o parcelamento pesa no bolso e como comparar com o preço à vista.</p>
+                    <a href="#" class="link-dica">Ler dica</a>
+                </article>
+            </div>
+        </section>
     </main>
-    </div>
-
-    <footer>
-        <h2>Educação Financeira</h2>
-        <p>Dicas rápidas para comprar melhor e gastar com mais conciência.</p>
-
-        <div class="guia">
-            <h3>Guia</h3>
-            <h2>Como comparar preços sem
-                cair em armadilhas<br></h2>
-             <p>Veja o que olhar além do valor,frete
-                parcelas e prazo de entrega<br></p> 
-                
-                <a href="#" class="botão-dicas">
-                    ler dica
-                </a>
-
-            <div class="guia">
-            <h3>Planejamento</h3>
-            <h2>Organize suas compras do
-                mês<br></h2>
-             <p>Monte uma lista, defina um teto de Gastos
-                e evite compras por impulso<br></p> 
-                
-                <a href="#" class="botão-dicas">
-                    ler dica
-                </a>
-
-            <div class="guia">
-            <h3>crédito</h3>
-            <h2>Parcelar vale a pena?<br></h2>
-             <p>Entenda quando o parcelamento pesa no
-                bolso e como comparar com o preço á
-                vista.<br></p> 
-                
-                <a href="#" class="botão-dicas">
-                    ler dica
-                </a>
-        </div>
-    </footer>
 </body>
 </html>

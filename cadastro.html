@@ -5,104 +5,217 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PreçoCerto - Login</title>
+    <title>PreçoCerto - Cadastre-se</title>
 
-    <link rel="stylesheet" href="login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="cadastro.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
     <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="img/Preço certo.png" alt="PreçoCerto">
+                </a>
+            </div>
 
-        <div class="logo">
-            <img src="img/logo.png" alt="PreçoCerto">
+            <nav class="nav-links">
+                <a href="index.html#comparador">Comparador</a>
+                <a href="index.html">Início</a>
+            </nav>
+
+            <div class="header-acoes">
+                <a href="login.html" class="btn-entrar-topo">Entrar</a>
+            </div>
         </div>
-
-        <nav>
-            <a href="#">Comparador</a>
-            <a href="#">Início</a>
-        </nav>
-
-        <div class="botoes-login">
-            <a href="#">Entrar</a>
-            <a href="#">Cadastre-se</a>
-        </div>
-
     </header>
 
+    <main class="pagina-cadastro">
 
-    <main>
+        <section class="cadastro-esquerda">
 
-        <section class="area-bem-vindo">
-
-            <h1>Bem vindo de volta!</h1>
+            <h1>Crie sua conta</h1>
 
             <div class="linha-amarela"></div>
 
-            <p class="texto-bem-vindo">
-                Entre para acessar os seus favoritos e
-                acompanhar suas compras.
+            <p class="descricao">
+                Salve favoritos, acompanhe preços e <br>
+                organize seus gastos.
             </p>
 
+            <form class="form-auth" id="form-cadastro">
 
-            <form>
+                <div class="form-grupo">
 
-                <div class="login-email">
+                    <label for="nome-cadastro">Nome completo</label>
 
-                    <label for="email">E-mail</label>
-
-                    <input
-                        type="email" id="email"
-                        placeholder="Seu email" required>
+                    <input type="text" id="nome-cadastro" name="nome"
+                    placeholder="Seu nome completo" required>
 
                 </div>
 
+                <div class="form-grupo">
 
-                <div class="login-senha">
+                    <label for="email-cadastro">E-mail</label>
 
-                    <label for="senha">Senha</label>
-
-                    <input
-                        type="password" id="senha"
-                        placeholder="Digite sua senha" required>
+                    <input type="email" id="email-cadastro" name="email"
+                    placeholder="Seu e-mail" required>
 
                 </div>
 
+                <div class="form-grupo">
 
-                <a href="#" class="esqueceu-senha">
-                    Esqueceu sua senha?
-                </a>
+                    <label for="senha-cadastro">Senha</label>
 
+                    <div class="campo-senha">
 
-                <button type="submit">
-                    Entrar
+                        <input type="password" id="senha-cadastro" name="senha"
+                        placeholder="Crie uma senha" minlength="8" required>
+
+                        <button type="button" class="mostrar-senha"
+                        id="mostrar-senha-cadastro" aria-label="Mostrar senha">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-grupo">
+
+                    <label for="confirmar-senha-cadastro">
+                        Confirmar senha
+                    </label>
+
+                    <div class="campo-senha">
+
+                        <input type="password" id="confirmar-senha-cadastro"
+                            name="confirmar-senha" placeholder="Confirme sua senha" required>
+
+                        <button type="button" class="mostrar-senha"
+                        id="mostrar-confirmar-senha" aria-label="Mostrar confirmação da senha">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <small class="aviso-senha">
+                    A senha deve ter pelo menos 8 caracteres,
+                    com letras e números
+                </small>
+
+                <div class="termos">
+
+                    <input type="checkbox" id="termos" required>
+
+                    <label for="termos">
+                        Li e aceito os
+                        <a href="#">Termos de uso</a> e a
+                        <a href="#">Política de privacidade</a>.
+                    </label>
+
+                </div>
+
+                <button type="submit" class="botao-criar">
+                    Criar conta
                 </button>
 
             </form>
 
-
-            <p class="cadastro">
-                Ainda não tem conta?
-
-                <a href="">Cadastre-se.</a>
+            <p class="login-link">
+                Ja tem uma conta?
+                <a href="login.html">Entrar</a>
             </p>
-
-
-            <button class="botao-sem-login" type="button">
-                Continuar sem login
-            </button>
 
         </section>
 
+        <section class="cadastro-direita">
 
-        <section class="imagem-login">
+            <div class="card-beneficios">
 
-            <img src="" 
-            alt="Ilustração de produtos e sacola de compras">
+                <div class="imagem-cadastro">
+
+                    <img
+                        src="img/imagem-cadastro.png"
+                        alt="Sacola de compras e cofrinho">
+
+                </div>
+
+                <div class="lista-beneficios">
+                    <div class="beneficio">
+
+                        <div class="icone-beneficio">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+
+                        <div>
+                            <h3>Salve seus favoritos</h3>
+
+                            <p>
+                                Guarde os produtos que você mais
+                                gosta e compare depois.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="beneficio">
+
+                        <div class="icone-beneficio">
+                            <i class="fa-solid fa-piggy-bank"></i>
+                        </div>
+
+                        <div>
+                            <h3>Acompanhe seus gastos</h3>
+
+                            <p>
+                                Organize suas compras e tenha mais
+                                controle do seu orçamento.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="beneficio">
+
+                        <div class="icone-beneficio">
+                            <i class="fa-solid fa-chart-column"></i>
+                        </div>
+
+                        <div>
+                            <h3>Faça escolhas inteligentes</h3>
+
+                            <p>
+                                Compare preços, encontre as melhores
+                                ofertas e economize de verdade.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
 
         </section>
 
     </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
