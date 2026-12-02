@@ -20,14 +20,12 @@
         <img src="./img/Preço certo.png" alt="PreçoCerto">
         <nav>
             <a href="#comparador">Comparador</a>
-            <a href="#inicio" class="ativo">Início</a>
-            <a href="#novo-preco">Novo preço</a>
+            <a href="#cadastrar-produto">Cadastrar produtos</a>
             <a href="Criar Conta.html">Meu perfil</a>
         </nav>
-        <div class="header-icons">
-            <button id="icon-lupa" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
-            <button id="icon-user" aria-label="Meu perfil"><i
-                    class="fa-solid fa-circle-user icon-user-color"></i></button>
+        <div class="header-buttons">
+            <a href="login.html" class="button-entrar">Entrar</a>
+            <a href="cadastro.html" class="button-cadastrar">Cadastre-se</a>
         </div>
     </header>
 
@@ -74,6 +72,7 @@
             </div>
             <ul>
                 <li>
+                    <a href=""></a>
                     <p><span>Eletrônicos</span><br>Celulares, notebooks,<br>fones e muito mais</p>
                     <img src="img/notebook.png" alt="Notebook">
                 </li>
@@ -92,6 +91,19 @@
                     <img src="img/Kit colorido de limpeza 1.png" alt="Produtos de limpeza">
                 </li>
             </ul>
+        </section>
+
+         <!-- CATÁLOGO -->
+        <section class="catalogo" id="catalogo">
+            <div class="catalogo-topo">
+                <h2>Catálogo</h2>
+            </div>
+
+            <ul class="catalogo-grid" id="catalogo-lista"></ul>
+
+            <p class="catalogo-vazio" id="catalogo-vazio">
+                Nenhum preço cadastrado ainda.
+            </p>
         </section>
 
         <!-- COMPARE PREÇOS -->
@@ -160,7 +172,7 @@
         </section>
 
         <!-- MELHOR OFERTA -->
-        <section class="melhor-oferta" id="novo-preco">
+        <section class="melhor-oferta">
             <div class="melhor-oferta-topo">
                 <div>
                     <h2>Melhor oferta encontrada</h2>
@@ -222,7 +234,7 @@
                     </div>
                 </li>
                 <li>
-                    <img class="produto" src="./img/fone-jbl.png" alt="Fone de ouvido JBL Tune 520BT">
+                    <img class="produto" src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
                     <div class="outra-info">
                         <img class="logo-loja" src="IMG/KaBum.png" alt="Kabum">
                         <p class="preco">R$ 234,90</p>
@@ -236,12 +248,13 @@
                 </li>
             </ul>
         </section>
+
         <!-- CADASTRO -->
-        <section class="cadastro" id="cadastro">
+        <section class="cadastro" id="cadastrar-produto">
             <div class="cadastro-esquerda">
-                <h2>Cadastre um preço</h2>
+                <h2>Cadastre um produto</h2>
                 <p>Ajude a comunidade a encontrar as melhores ofertas!<br>
-                    Compartilhe um preço que você encontrou em uma loja online ou física.</p>
+                    Compartilhe seus preços (loja online ou física).</p>
 
                 <form class="form-cadastro" action="#" method="get">
                     <div class="campo">
@@ -263,7 +276,7 @@
 
                     <div class="campo">
                         <label for="preco">Preço <span class="obrigatorio">*</span></label>
-                        <input type="number" id="preco" name="preco" placeholder="Ex: R$ 125,00" required>
+                        <input type="number" id="preco" name="preco" step="0.01" min="0" placeholder="Ex: R$ 125,00" required>
                     </div>
 
                     <div class="campo">
@@ -286,12 +299,30 @@
 
                     <div class="campo">
                         <label for="link">Localização ou link <span class="obrigatorio">*</span></label>
-                        <input type="text" id="link" name="link"
-                            placeholder="Ex: https://www.magazineluiza.com.br/pr..." required>
+                        <input type="url" id="link" name="link" placeholder="Ex: https://www.magazineluiza.com.br/pr..." required>
                     </div>
+
+                    <div class="campo">
+                        <label for="imagem">Link da imagem do produto</label>
+                        <input type="url" id="imagem" name="imagem" placeholder="Ex: https://site.com/foto-do-produto.jpg">
+                    </div>
+
+                    <ul class="outras-ofertas" id="lista-anuncios"></ul>
 
                     <button type="submit" class="btn-cadastrar">Cadastrar preço</button>
                 </form>
+                <!-- BLOCO DE TESTE - EXPORTAR CSV
+                <div class="importar">
+                    <div class="importar-texto">
+                        <h3>Ou importe vários de uma vez</h3>
+                        <p>Envie um arquivo CSV com as colunas: produto, categoria, preco, estabelecimento, tipo, link.</p>
+                    </div>
+                    <div class="importar-btn">
+                        <input type="file" id="input-planilha" accept=".csv">
+                        <p id="resumo-importacao" aria-live="polite"></p>
+                    </div>
+                </div>
+                -->
             </div>
 
             <div class="cadastro-direita">
@@ -299,16 +330,14 @@
                 <p>Quanto mais pessoas colaboram,<br>
                     mais completa e útil fica a nossa base<br>
                     de preços para todos.</p>
-
-                    <img src="img/Painel promocional verde com ilustração botânica 1 (1).png" alt="Painel Verde">
-
+                    
                 <ul class="beneficios">
                     <li>
                         <p>Ajude outros<br>consumidores</p>
                         <i class="fa-solid fa-users"></i>
                     </li>
                     <li>
-                        <p>Contribua com<br>preços atualizados</p>
+                        <p>Contribua com os<br>preços do seu estabelecimento</p>
                         <i class="fa-solid fa-chart-simple"></i>
                     </li>
                     <li>
@@ -317,6 +346,7 @@
                     </li>
                 </ul>
             </div>
+            
         </section>
     </main>
 
@@ -329,7 +359,7 @@
             <nav>
                 <a href="#comparador">Comparador</a>
                 <a href="#inicio">Início</a>
-                <a href="#novo-preco">Novo preço</a>
+                <a href="#novo-preco">Cadastrar Produto</a>
                 <a href="#perfil">Meu perfil</a>
             </nav>
         </div>
