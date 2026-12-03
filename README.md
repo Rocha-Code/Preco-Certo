@@ -14,7 +14,6 @@
 - [Para que serve](#para-que-serve)
 - [Como funciona](#como-funciona)
 - [As telas](#as-telas)
-- [O Economildo](#o-economildo)
 - [Principais recursos da plataforma](#principais-recursos-da-plataforma)
 - [Identidade visual](#identidade-visual)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
@@ -91,30 +90,15 @@ A plataforma busca centralizar informações para tornar a pesquisa mais prátic
 
 ## As telas
 
-## O Economildo
-
 ## Principais recursos da plataforma
 
 O Preço Certo foi pensado para oferecer uma experiência simples e funcional.
 
-| |Recurso | Finalidade |
-|---|---|---|
-|Cadastro de produtos | Permitir que estabelecimentos divulguem seus produtos e preços. |
-|Comparação de preços | Identificar automaticamente o menor valor disponível. |
-|Busca por produto | Facilitar a localização de itens específicos. |
-|Filtro por localização | Ajudar a encontrar estabelecimentos por região. |
-
-Favoritos
-
-Reunir produtos de interesse do consumidor.
-
-Histórico
-
-Consultar informações sobre pesquisas e compras anteriores.
-
-Acompanhamento de gastos
-
-Auxiliar na organização financeira.
+- Busca de produtos: Pesquisa rápida de produtos que o usuário deseja encontrar.
+- Comparação de preços: Comparação dos valores entre diferentes estabelecimentos.
+- Lojas parceiras: Acesso às opções de compra em estabelecimentos físicos e online.
+- Favoritos: Possibilidade de salvar produtos de interesse.
+- Educação financeira: Conteúdos e dicas para incentivar o consumo consciente e a organização financeira.
 
 ## Identidade visual
 
@@ -132,6 +116,12 @@ A marca utiliza elementos gráficos que remetem à localização, à comparaçã
 
 A combinação dos tons de verde com o amarelo-dourado cria uma identidade visual moderna e facilita a identificação dos elementos importantes da plataforma.
 
+Tipografia: Poppins
+- Poppins Regular (400): utilizada em textos, descrições e informações gerais, proporcionando uma leitura agradável e clara.
+- Poppins ExtraBold (800): aplicada em títulos, chamadas e elementos de destaque, reforçando a personalidade e a presença visual da marca.
+
+Assim, a identidade visual do Preço Certo passa a contar com uma paleta de cores definida e uma tipografia padronizada, garantindo maior consistência em toda a plataforma.
+
 ## Tecnologias
 
 | Tecnologia | Para que usamos |
@@ -143,22 +133,19 @@ A combinação dos tons de verde com o amarelo-dourado cria uma identidade visua
 | Git Hub | Organização e versionamento do projeto. |
 
 ## Impactos Sociais (ODS)
+
 O Preço Certo está relacionado a quatro Objetivos de Desenvolvimento Sustentável da ONU.
 
 ODS 8 – Trabalho Decente e Crescimento Econômico
-
 Ajuda pequenos comércios a divulgar seus produtos, ampliar sua visibilidade e estimular a atividade econômica local.
 
 ODS 10 – Redução das Desigualdades
-
 Contribui para que consumidores encontrem opções mais acessíveis e tenham maior acesso às informações de mercado.
 
 ODS 12 – Consumo e Produção Responsáveis
-
 Incentiva decisões de compra mais conscientes e o melhor aproveitamento dos recursos financeiros.
 
 ODS 17 – Parcerias e Meios de Implementação
-
 Estimula parcerias entre estabelecimentos comerciais, desenvolvedores e colaboradores para o cadastro e a atualização de preços.
 
 ## Modelo de negócio
@@ -166,17 +153,13 @@ Estimula parcerias entre estabelecimentos comerciais, desenvolvedores e colabora
 O projeto prevê três principais fontes de receita:
 
 1. Assinaturas mensais
-
 Estabelecimentos comerciais poderão contratar um plano mensal para divulgar seus produtos na plataforma.
-
 Valor estimado: R$ 49,90 por mês.
 
 2. Comissões por vendas indicadas
-
 Possibilidade de receber comissões por vendas realizadas por meio de indicações e parcerias de afiliados.
 
 3. Anúncios e destaques pagos
-
 - Estabelecimentos poderão investir em espaços de divulgação e destaque dentro da plataforma.
 - Custos previstos
 - Os principais custos para manter o projeto incluem:

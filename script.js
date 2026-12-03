@@ -207,7 +207,7 @@ if (cadastroProduto) {
         localStorage.setItem('produtos', JSON.stringify(produtos));
 
         // Avisa o usuário
-        alert('Produto cadastrado com sucesso!');
+        // alert('Produto cadastrado com sucesso!');
 
         // Limpa os campos do formulário
         cadastroProduto.reset();
@@ -216,7 +216,9 @@ if (cadastroProduto) {
         renderizarCatalogo();
 
         // Rola a página suavemente até a seção do catálogo
-        document.querySelector('#catalogo').scrollIntoView({ behavior: 'smooth' });
+        // document.querySelector('#catalogo').scrollIntoView({ behavior: 'smooth' });
+        window.location.href = "cadastro.html";
+
     });
 }
 
