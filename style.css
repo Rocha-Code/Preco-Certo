@@ -1129,3 +1129,302 @@ footer nav a:hover {
     font-size: 18px;
 }
 
+/*--------------------ACESSO (LOGIN)--------------------*/
+
+[hidden] {
+    display: none !important;
+}
+
+.header-buttons {
+    align-items: center;
+}
+
+.button-cadastrar {
+    cursor: pointer;
+}
+
+.saudacao {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.aviso-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 60px;
+    text-align: center;
+}
+
+.aviso-login h2 {
+    font-size: 32px;
+    color: #00734F;
+}
+
+.aviso-login div {
+    display: flex;
+    gap: 16px;
+}
+
+
+/*--------------------MEUS PREÇOS--------------------*/
+
+.meus-subtitulo {
+    font-size: 14px;
+    color: #555;
+    margin: 8px 0 24px;
+}
+
+.meus-resumo {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 24px;
+    margin-bottom: 32px;
+    background-color: #fff;
+    border: 1px solid #dde7e1;
+    border-radius: 12px;
+}
+
+.meus-resumo span {
+    font-size: 13px;
+    color: #777;
+}
+
+.meus-resumo strong {
+    font-size: 28px;
+    color: #00734F;
+}
+
+/*--------------------EDITAR / EXCLUIR--------------------*/
+
+.card-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-editar,
+.btn-excluir {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-editar {
+    color: #00734F;
+    border: 1px solid #00734F;
+}
+
+.btn-editar:hover {
+    background: #00734F;
+    color: #fff;
+}
+
+.btn-excluir {
+    color: #c0392b;
+    border: 1px solid #c0392b;
+}
+
+.btn-excluir:hover {
+    background: #c0392b;
+    color: #fff;
+}
+
+
+/*--------------------COMPARADOR DINÂMICO--------------------*/
+
+.filtros {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-limpar {
+    padding: 4px 12px;
+    background: transparent;
+    color: #00734F;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #00734F;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-limpar:hover {
+    background: #00734F;
+    color: #fff;
+}
+
+.compare > p.aviso-exemplo {
+    font-size: 13px;
+    color: #6b5a00;
+    background: #fff8e1;
+    border: 1px solid #ffe08a;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.compare > p.catalogo-vazio {
+    font-size: 15px;
+    margin-top: 40px;
+}
+
+.flexbox.selecionado {
+    border-color: #00734F;
+    box-shadow: 0 0 0 2px rgba(0, 115, 79, 0.15);
+}
+
+/* Imagem padrão (quando o produto não tem foto) */
+.imagem-padrao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f6ee;
+    color: #00734F;
+    border-radius: 10px;
+    font-size: 40px;
+    flex-shrink: 0;
+}
+
+.produto-info img,
+.produto-info .imagem-padrao {
+    width: 200px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.oferta-destaque > img,
+.oferta-destaque > .imagem-padrao {
+    width: 260px;
+    height: 200px;
+    object-fit: contain;
+}
+
+.outras-ofertas img.produto,
+.outras-ofertas .imagem-padrao.produto {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    font-size: 28px;
+}
+
+.btn-detalhar {
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: transparent;
+    color: #00734F;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #00734F;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-detalhar:hover {
+    background: #00734F;
+    color: #fff;
+}
+
+/* Linhas da lista de ofertas */
+.product-item.melhor {
+    background-color: #E8F7EC;
+    border-color: #b7dfc4;
+}
+
+.product-item.melhor p:last-of-type {
+    color: #00734F;
+}
+
+.product-item .loja-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.product-item .tipo-oferta {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+}
+
+.product-item .btn-ver {
+    padding: 6px 12px;
+    background-color: #00734F;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.product-item .btn-ver:hover {
+    background-color: #005c3f;
+}
+
+/* Seção "Melhor oferta" */
+.oferta-detalhes .tag {
+    align-self: flex-start;
+}
+
+.btn-destaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 32px;
+    background-color: #00734F;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-destaque:hover {
+    background-color: #005c3f;
+    transform: scale(1.05);
+}
+
+.outras-ofertas {
+    flex-wrap: wrap;
+}
+
+.outras-ofertas li {
+    flex: 1 1 280px;
+}
+
+.nome-loja {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+}
+
+.btn-outra {
+    padding: 5px 10px;
+    color: #00734F;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid #00734F;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outra:hover {
+    background-color: #00734F;
+    color: #fff;
+}

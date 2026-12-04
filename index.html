@@ -20,8 +20,8 @@
         <img src="./img/Preço certo.png" alt="PreçoCerto">
         <nav>
             <a href="#comparador">Comparador</a>
-            <a href="#cadastrar-produto">Cadastrar produtos</a>
-            <a href="meuPerfil.html">Meu perfil</a>
+            <a href="#cadastrar-produto" class="somente-logado" hidden>Cadastrar produtos</a>
+            <a href="meuPerfil.html" class="somente-logado" hidden>Meu perfil</a>
         </nav>
         <div class="header-buttons">
             <a href="login.html" class="button-entrar">Entrar</a>
@@ -40,7 +40,7 @@
                 <p>Encontre os melhores preços e ofertas perto de você</p>
                 <div class="search-bar-container">
                     <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Busque um produto ou estabelecimento">
+                    <input type="text" id="busca-home" placeholder="Busque um produto ou estabelecimento">
                     <button id="comparar-preco-btn">Comparar preços <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
             </div>
@@ -93,8 +93,18 @@
             </ul>
         </section>
 
+        <!-- AVISO PARA QUEM NÃO ENTROU -->
+        <section class="aviso-login" id="aviso-login" hidden>
+            <h2>Entre para ver o catálogo e cadastrar produtos</h2>
+            <p>Essas áreas são exclusivas para usuários cadastrados.</p>
+            <div>
+                <a href="login.html" class="button-entrar">Entrar</a>
+                <a href="cadastro.html" class="button-cadastrar">Cadastre-se</a>
+            </div>
+        </section>
+
          <!-- CATÁLOGO -->
-        <section class="catalogo" id="catalogo">
+        <section class="catalogo somente-logado" id="catalogo" hidden>
             <div class="catalogo-topo">
                 <h2>Catálogo</h2>
             </div>
@@ -111,146 +121,70 @@
             <h2>Compare preços</h2>
             <p>Encontre o melhor preço em diferentes lojas, online ou perto de você</p>
 
-            <form action="search" method="get">
+            <form id="form-busca" autocomplete="off">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" name="query" placeholder="Fone Bluetooth" required>
+                <input type="text" id="busca-produto" name="query"
+                    placeholder="Busque por produto ou local. Ex: Fone Bluetooth, Magazine Luiza">
                 <button type="submit" aria-label="Pesquisar"><i class="fa-solid fa-paper-plane"></i></button>
             </form>
 
             <div class="filtros">
-                <select>
-                    <option>Categoria</option>
+                <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                    <option value="">Categoria</option>
                 </select>
-                <select>
-                    <option>Loja</option>
+                <select id="filtro-loja" aria-label="Filtrar por loja">
+                    <option value="">Loja</option>
                 </select>
-                <select>
-                    <option>Online ou física</option>
+                <select id="filtro-tipo" aria-label="Filtrar por online ou física">
+                    <option value="">Online ou física</option>
+                    <option value="online">Online</option>
+                    <option value="fisica">Física</option>
                 </select>
+                <button type="button" id="limpar-filtros" class="btn-limpar">Limpar filtros</button>
             </div>
+
+            <p class="aviso-exemplo" id="aviso-exemplo" hidden>
+                Exibindo ofertas de exemplo. Assim que alguém cadastrar produtos, as ofertas reais aparecem aqui.
+            </p>
 
             <div class="resultado-topo">
-                <h3>Resultado para "Fone Bluetooth".</h3>
-                <h4>12 ofertas encontradas</h4>
+                <h3 id="resultado-titulo">Todos os produtos.</h3>
+                <h4 id="resultado-contagem"></h4>
             </div>
 
-            <div class="flexbox">
-                <div class="produto-info">
-                    <img src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
-                    <div class="produto-detalhes">
-                        <h3>Fone de ouvido Bluetooth<br>JBL Tune 520BT</h3>
-                        <p><i class="fa-solid fa-star estrela"></i> 4,8 (2.341 avaliações)</p>
-                        <p><i class="fa-brands fa-bluetooth-b"></i> Bluetooth 5.3</p>
-                        <p><i class="fa-solid fa-battery-full"></i> Até 57h de bateria</p>
-                        <p><i class="fa-solid fa-volume-low"></i> Som Pure Bass</p>
-                        <p><i class="fa-solid fa-microphone"></i> Microfone integrado</p>
-                    </div>
-                </div>
+            <div id="resultado-lista"></div>
 
-                <div class="product-list">
-                    <div class="product-item">
-                        <span class="tag">Melhor preço</span>
-                        <img src="img/Magalu.png" alt="Magalu">
-                        <p>Online</p>
-                        <p>R$ 189,90</p>
-                        <button type="button">Ver oferta</button>
-                    </div>
-                    <div class="product-item">
-                        <img src="img/Loja Centro.png" alt="Loja Centro">
-                        <p>Loja física<br>2,3km de você</p>
-                        <p>R$ 209,90</p>
-                        <button type="button">Ver oferta</button>
-                    </div>
-                    <div class="product-item">
-                        <img src="img/Amazon.png" alt="Amazon">
-                        <p>Online</p>
-                        <p>R$ 229,90</p>
-                        <button type="button">Ver oferta</button>
-                    </div>
-                </div>
-            </div>
+            <p class="catalogo-vazio" id="resultado-vazio">
+                Nenhuma oferta encontrada para essa busca.
+            </p>
         </section>
 
         <!-- MELHOR OFERTA -->
-        <section class="melhor-oferta">
+        <section class="melhor-oferta" id="melhor-oferta">
             <div class="melhor-oferta-topo">
                 <div>
                     <h2>Melhor oferta encontrada</h2>
-                    <p class="subtitulo">Com base em 12 ofertas, encontramos o melhor preço pra você.</p>
+                    <p class="subtitulo" id="melhor-subtitulo"></p>
                 </div>
-                <div class="selo-economia">
+                <div class="selo-economia" id="selo-economia">
                     <i class="fa-solid fa-piggy-bank"></i>
-                    <p>Você economizou<br><strong>R$ 100,00</strong><br><span>Em relação à maior oferta</span></p>
+                    <p>Você economizou<br><strong id="economia-valor">R$ 0,00</strong><br><span>Em relação à maior oferta</span></p>
                 </div>
             </div>
 
-            <div class="oferta-destaque">
-                <img src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
+            <div class="oferta-destaque" id="melhor-destaque"></div>
 
-                <div class="oferta-detalhes">
-                    <span class="tag">Menor preço</span>
-                    <h3>Fone de ouvido Bluetooth<br>JBL Tune 520BT</h3>
-                    <p class="avaliacao"><i class="fa-solid fa-star estrela"></i> 4,8 (2.341 avaliações)</p>
-                    <p class="preco">R$ 189,90</p>
-                    <p class="vendedor">na <a href="#">Magazine Luiza</a></p>
-                    <div class="oferta-extras">
-                        <p><i class="fa-solid fa-desktop"></i> Online</p>
-                        <p><i class="fa-solid fa-truck"></i> Frete grátis para todo o Brasil</p>
-                    </div>
-                </div>
+            <h3 class="outras-titulo" id="outras-titulo">Outras ofertas do mesmo produto</h3>
 
-                <div class="oferta-acao">
-                    <button type="button">Ver oferta <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
-                    <p>Atualizado em 01/11/2026</p>
-                </div>
-            </div>
+            <ul class="outras-ofertas" id="outras-lista"></ul>
 
-            <h3 class="outras-titulo">Outras ofertas do mesmo produto</h3>
-
-            <ul class="outras-ofertas">
-                <li>
-                    <img class="produto" src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
-                    <div class="outra-info">
-                        <img class="logo-loja" src="img/Amazon.png" alt="Amazon">
-                        <p class="preco">R$ 209,90</p>
-                        <p class="tipo"><i class="fa-solid fa-desktop"></i> Online</p>
-                        <div class="frete">
-                            <p><i class="fa-solid fa-truck"></i> Frete grátis</p>
-                            <button type="button">Ver oferta <i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i></button>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <img class="produto" src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
-                    <div class="outra-info">
-                        <img class="logo-loja" src="img/Loja Centro.png" alt="Loja Centro">
-                        <p class="preco">R$ 229,90</p>
-                        <p class="tipo"><i class="fa-solid fa-store"></i> Loja física</p>
-                        <div class="frete">
-                            <p><i class="fa-solid fa-truck"></i> Frete grátis</p>
-                            <button type="button">Ver oferta</button>
-                        </div>
-                    </div>
-                </li>
-                <li>
-                    <img class="produto" src="img/Headphone preto sem fio.png" alt="Fone de ouvido JBL Tune 520BT">
-                    <div class="outra-info">
-                        <img class="logo-loja" src="IMG/KaBum.png" alt="Kabum">
-                        <p class="preco">R$ 234,90</p>
-                        <p class="tipo"><i class="fa-solid fa-desktop"></i> Online</p>
-                        <div class="frete">
-                            <p><i class="fa-solid fa-truck"></i> Frete grátis</p>
-                            <button type="button">Ver oferta <i
-                                    class="fa-solid fa-arrow-up-right-from-square"></i></button>
-                        </div>
-                    </div>
-                </li>
-            </ul>
+            <p class="catalogo-vazio" id="outras-vazio">
+                Não há outras ofertas cadastradas para este produto.
+            </p>
         </section>
 
         <!-- CADASTRO -->
-        <section class="cadastro" id="cadastrar-produto">
+        <section class="cadastro somente-logado" id="cadastrar-produto" hidden>
             <div class="cadastro-esquerda">
                 <h2>Cadastre um produto</h2>
                 <p>Ajude a comunidade a encontrar as melhores ofertas!<br>
@@ -324,30 +258,27 @@
                 </div>
                 -->
             </div>
-
-            <div class="cadastro-direita">
-                <h2>Juntos por<br>preços mais justos.</h2>
-                <p>Quanto mais pessoas colaboram,<br>
-                    mais completa e útil fica a nossa base<br>
-                    de preços para todos.</p>
-                    
-                <ul class="beneficios">
-                    <li>
-                        <p>Ajude outros<br>consumidores</p>
-                        <i class="fa-solid fa-users"></i>
-                    </li>
-                    <li>
-                        <p>Contribua com os<br>preços do seu estabelecimento</p>
-                        <i class="fa-solid fa-chart-simple"></i>
-                    </li>
-                    <li>
-                        <p>Faça parte de uma<br>comunidade inteligente</p>
-                        <i class="fa-solid fa-heart"></i>
-                    </li>
-                </ul>
-            </div>
-            
         </section>
+        <div class="cadastro-direita">
+            <h2>Juntos por<br>preços mais justos.</h2>
+            <p>Quanto mais pessoas colaboram,<br>
+                mais completa e útil fica a nossa base<br>
+                de preços para todos.
+            </p>                    
+            <ul class="beneficios">
+                <li>
+                    <p>Ajude outros<br>consumidores</p>
+                    <i class="fa-solid fa-users"></i>
+                </li>                    <li>
+                    <p>Contribua com os<br>preços do seu estabelecimento</p>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </li>
+                <li>
+                    <p>Faça parte de uma<br>comunidade inteligente</p>
+                    <i class="fa-solid fa-heart"></i>
+                </li>
+            </ul>
+        </div>
     </main>
 
     <footer>
@@ -367,6 +298,7 @@
     </footer>
     
     <script src="script.js"></script>
+    
 
 </body>
 

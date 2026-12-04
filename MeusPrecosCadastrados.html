@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreçoCerto - Meus preços</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-protegida="sim">
+    <header>
+        <a href="index.html"><img src="./img/Preço certo.png" alt="PreçoCerto"></a>
+        <nav>
+            <a href="index.html#comparador">Comparador</a>
+            <a href="index.html#cadastrar-produto">Cadastrar produtos</a>
+            <a href="meuPerfil.html">Meu perfil</a>
+        </nav>
+        <div class="header-buttons">
+            <a href="login.html" class="button-entrar">Entrar</a>
+            <a href="cadastro.html" class="button-cadastrar">Cadastre-se</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="catalogo meus-precos">
+            <div class="catalogo-topo">
+                <h2>Meus preços</h2>
+            </div>
+
+            <p class="meus-subtitulo">Acompanhe todos os preços que você compartilhou com a comunidade.</p>
+
+            <div class="meus-resumo">
+                <span>Preços cadastrados</span>
+                <strong id="total-meus">0</strong>
+            </div>
+
+            <ul class="catalogo-grid" id="meus-lista"></ul>
+
+            <p class="catalogo-vazio" id="meus-vazio">
+                Você ainda não cadastrou nenhum preço.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-topo">
+            <div class="footer-marca">
+                <img src="./img/Preço certo escuro.png" alt="PreçoCerto">
+                <p>Compare preços. Faça escolhas inteligentes.</p>
+            </div>
+            <nav>
+                <a href="index.html#comparador">Comparador</a>
+                <a href="index.html#inicio">Início</a>
+                <a href="index.html#cadastrar-produto">Cadastrar Produto</a>
+                <a href="meuPerfil.html">Meu perfil</a>
+            </nav>
+        </div>
+        <p class="copyright">© 2026 PreçoCerto. Projeto acadêmico.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
