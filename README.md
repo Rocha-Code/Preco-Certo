@@ -167,7 +167,7 @@ Possibilidade de receber comissões por vendas realizadas por meio de indicaçõ
 
 ## Equipe
 
-- Camilly
+- Camily Marculino de Souza
 - Gabriella Cruz Silva de Deus 
 - Guilherme França
 - João Paulo Jesus dos Santos
