@@ -172,7 +172,7 @@ Possibilidade de receber comissões por vendas realizadas por meio de indicaçõ
 - Guilherme França
 - João Paulo Jesus dos Santos
 - Maylla Vitória Correia da Silva
-- Nicollas 
+- Nicolas Paes
 
 ## Aviso
 
