@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/capa.png" width="100%">
+<img src="img/Banner%20Pre%C3%A7o%20Certo%20%E2%80%94%20GitHub.png" width="100%">
 
 <br><br>
 
