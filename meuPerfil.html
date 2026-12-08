@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="meu-perfil.css">
     <title>Meu perfil</title>
 </head>
-<body>
+<body data-protegida="sim">
     <header>
         <img src="img/Preço certo.png" alt="Logo Preço Certo">
         <nav>
@@ -18,6 +18,7 @@
             <a href="index.html#comparador">Comparar preços</a>
             <a href="index.html#cadastrar-produto">Novo produto</a>
             <div class="header-icons">
+                <button type="button" id="btn-sair" class="btn-sair">Sair</button>
             </div>
         </nav>
     </header>
@@ -95,7 +96,14 @@
                 </div>
             </div>
         </section>
-
+        <section class="favoritos meus-anuncios">
+            <div class="card-titulo">
+                <i class="fa-solid fa-tags"></i>
+                <h2>Meus anúncios <span class="contador" id="total-meus">0</span></h2>
+            </div>
+            <ul id="meus-lista"></ul>
+            <p class="vazio-anuncios" id="meus-vazio">Você ainda não cadastrou nenhum anúncio.</p>
+        </section>
         <section class="financeiro">
             <div class="historico-compras">
                 <div class="historico-header">
@@ -210,5 +218,6 @@
             </div>
         </section>
     </main>
+    <script src="script.js"></script>
 </body>
 </html>

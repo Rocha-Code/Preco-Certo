@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PreçoCerto - Meus preços</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body data-protegida="sim">
+    <header>
+        <a href="index.html"><img src="./img/Preço certo.png" alt="PreçoCerto"></a>
+        <nav>
+            <a href="index.html#catalogo">Catálogo</a>
+            <a href="index.html#comparador">Comparador</a>
+            <a href="meus-precos.html">Meus preços</a>
+            <a href="meuPerfil.html">Meu perfil</a>
+        </nav>
+        <div class="header-buttons">
+            <a href="login.html" class="button-entrar">Entrar</a>
+            <a href="cadastro.html" class="button-cadastrar">Cadastre-se</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- MEUS ANÚNCIOS -->
+        <section class="catalogo meus-precos" id="meus-anuncios">
+            <div class="catalogo-topo">
+                <h2>Meus preços</h2>
+            </div>
+
+            <div class="meus-topo">
+                <div>
+                    <p class="meus-subtitulo">Acompanhe, edite e exclua os preços que você compartilhou.</p>
+                    <div class="meus-resumo">
+                        <span>Preços cadastrados</span>
+                        <strong id="total-meus">0</strong>
+                    </div>
+                </div>
+                <a href="#cadastrar-produto" class="btn-novo-preco">+ Cadastrar novo preço</a>
+            </div>
+
+            <ul id="meus-lista"></ul>
+
+            <p class="catalogo-vazio" id="meus-vazio">
+                Você ainda não cadastrou nenhum preço.
+            </p>
+        </section>
+
+        <!-- CADASTRO / EDIÇÃO -->
+        <section class="cadastro" id="cadastrar-produto">
+            <div class="cadastro-esquerda">
+                <h2>Cadastre um produto</h2>
+                <p>Ajude a comunidade a encontrar as melhores ofertas!<br>
+                    Compartilhe seus preços (loja online ou física).</p>
+
+                <form class="form-cadastro" action="#" method="get">
+                    <div class="campo">
+                        <label for="produto">Produto <span class="obrigatorio">*</span></label>
+                        <input type="text" id="produto" name="produto"
+                            placeholder="Ex: fone de ouvido Bluetooth JBL Tune 520BT" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria <span class="obrigatorio">*</span></label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="" disabled selected>Selecione uma categoria</option>
+                            <option>Eletrônicos</option>
+                            <option>Casa</option>
+                            <option>Moda</option>
+                            <option>Mercado</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="preco">Preço <span class="obrigatorio">*</span></label>
+                        <input type="number" id="preco" name="preco" step="0.01" min="0"
+                            placeholder="Ex: R$ 125,00" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estabelecimento">Estabelecimento <span class="obrigatorio">*</span></label>
+                        <input type="text" id="estabelecimento" name="estabelecimento"
+                            placeholder="Ex: Magazine Luiza, Amazon..." required>
+                    </div>
+
+                    <fieldset class="campo campo-tipo">
+                        <legend>Tipo de loja <span class="obrigatorio">*</span></legend>
+                        <label for="online">
+                            <input type="radio" id="online" name="tipo-loja" value="online" checked>
+                            Online (loja virtual)
+                        </label>
+                        <label for="fisica">
+                            <input type="radio" id="fisica" name="tipo-loja" value="fisica">
+                            Física (loja local)
+                        </label>
+                    </fieldset>
+
+                    <div class="campo">
+                        <label for="link">Localização ou link <span class="obrigatorio">*</span></label>
+                        <input type="url" id="link" name="link"
+                            placeholder="Ex: https://www.magazineluiza.com.br/pr..." required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="imagem">Link da imagem do produto</label>
+                        <input type="url" id="imagem" name="imagem"
+                            placeholder="Ex: https://site.com/foto-do-produto.jpg">
+                    </div>
+
+                    <button type="submit" class="btn-cadastrar">Cadastrar preço</button>
+                </form>
+
+                <div class="importar">
+                    <div class="importar-texto">
+                        <h3>Ou importe vários de uma vez</h3>
+                        <p>Envie um arquivo CSV com as colunas: produto, categoria, preco, estabelecimento, tipo, link e imagem (opcional).</p>
+                        <button type="button" id="baixar-modelo" class="btn-modelo">Baixar planilha modelo</button>
+                    </div>
+                    <div class="importar-btn">
+                        <input type="file" id="input-csv" accept=".csv,text/csv">
+                        <div id="resumo-csv" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="cadastro-direita">
+            <h2>Juntos por<br>preços mais justos.</h2>
+            <p>Quanto mais pessoas colaboram,<br>
+                mais completa e útil fica a nossa base<br>
+                de preços para todos.
+            </p>
+            <ul class="beneficios">
+                <li>
+                    <p>Ajude outros<br>consumidores</p>
+                    <i class="fa-solid fa-users"></i>
+                </li>
+                <li>
+                    <p>Contribua com os<br>preços do seu estabelecimento</p>
+                    <i class="fa-solid fa-chart-simple"></i>
+                </li>
+                <li>
+                    <p>Faça parte de uma<br>comunidade inteligente</p>
+                    <i class="fa-solid fa-heart"></i>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-topo">
+            <div class="footer-marca">
+                <img src="./img/Preço certo escuro.png" alt="PreçoCerto">
+                <p>Compare preços. Faça escolhas inteligentes.</p>
+            </div>
+            <nav>
+                <a href="index.html#comparador">Comparador</a>
+                <a href="index.html#inicio">Início</a>
+                <a href="meus-precos.html">Meus preços</a>
+                <a href="meuPerfil.html">Meu perfil</a>
+            </nav>
+        </div>
+        <p class="copyright">© 2026 PreçoCerto. Projeto acadêmico.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1428,3 +1428,215 @@ footer nav a:hover {
     background-color: #00734F;
     color: #fff;
 }
+
+/*--------------------MEUS PREÇOS (PÁGINA)--------------------*/
+
+.meus-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 8px 0 28px;
+}
+
+.meus-subtitulo {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.meus-resumo {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 24px;
+    background-color: #fff;
+    border: 1px solid #dde7e1;
+    border-radius: 12px;
+}
+
+.meus-resumo span {
+    font-size: 13px;
+    color: #777;
+}
+
+.meus-resumo strong {
+    font-size: 28px;
+    color: #00734F;
+}
+
+.btn-novo-preco {
+    padding: 12px 22px;
+    background-color: #00734F;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-novo-preco:hover {
+    background-color: #005c3f;
+}
+
+#meus-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#meus-lista li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background-color: #fff;
+    border: 1px solid #dde7e1;
+    border-radius: 12px;
+}
+
+#meus-lista img,
+#meus-lista .imagem-padrao {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    object-fit: contain;
+    background-color: #e8f6ee;
+    border-radius: 8px;
+}
+
+#meus-lista .imagem-padrao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00734F;
+    font-size: 24px;
+}
+
+#meus-lista .li-superior {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#meus-lista .nome-item {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+#meus-lista .preco-item {
+    font-size: 16px;
+    font-weight: 700;
+    color: #00734F;
+}
+
+#meus-lista .sub-info {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+#meus-lista .acoes-anuncio {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#meus-lista .btn-ver-oferta,
+#meus-lista .btn-editar,
+#meus-lista .btn-excluir {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 14px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#meus-lista .btn-ver-oferta,
+#meus-lista .btn-editar {
+    color: #00734F;
+    border: 1.5px solid #00734F;
+}
+
+#meus-lista .btn-ver-oferta:hover,
+#meus-lista .btn-editar:hover {
+    background-color: #00734F;
+    color: #fff;
+}
+
+#meus-lista .btn-excluir {
+    color: #c0392b;
+    border: 1.5px solid #c0392b;
+}
+
+#meus-lista .btn-excluir:hover {
+    background-color: #c0392b;
+    color: #fff;
+}
+
+/*--------------------IMPORTAR CSV--------------------*/
+
+.importar-texto p {
+    font-size: 13px;
+    color: #555;
+    margin: 4px 0 12px;
+}
+
+.importar-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 280px;
+}
+
+#input-csv {
+    font-size: 13px;
+}
+
+.btn-modelo {
+    align-self: flex-start;
+    padding: 8px 14px;
+    background: transparent;
+    color: #00734F;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid #00734F;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-modelo:hover {
+    background-color: #00734F;
+    color: #fff;
+}
+
+.resumo-csv {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.resumo-csv.ok strong {
+    color: #00734F;
+}
+
+.resumo-csv.erro strong {
+    color: #c0392b;
+}
+
+.resumo-csv ul {
+    margin: 6px 0 0 18px;
+    color: #555;
+}

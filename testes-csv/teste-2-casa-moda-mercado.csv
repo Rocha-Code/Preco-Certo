@@ -1,0 +1,13 @@
+produto;categoria;preco;estabelecimento;tipo;link;imagem
+Poltrona decorativa reclinável;Casa;599,90;Leroy Merlin;online;https://exemplo.com.br/leroy/poltrona-reclinavel;https://picsum.photos/seed/poltrona/300
+Poltrona decorativa reclinável;Casa;749,00;Tok&Stok;fisica;https://exemplo.com.br/tokstok/poltrona-reclinavel;
+Poltrona decorativa reclinável;Casa;679,90;Mobly;online;https://exemplo.com.br/mobly/poltrona-reclinavel;
+Tênis casual unissex;Moda;149,90;Centauro;online;https://exemplo.com.br/centauro/tenis-casual-unissex;https://picsum.photos/seed/tenis/300
+Tênis casual unissex;Moda;139,90;Netshoes;online;https://exemplo.com.br/netshoes/tenis-casual-unissex;
+Tênis casual unissex;Moda;169,90;Loja Centro;fisica;https://exemplo.com.br/lojacentro/tenis-casual-unissex;
+Kit de limpeza 5 itens;Mercado;39,90;Atacadão;fisica;https://exemplo.com.br/atacadao/kit-limpeza-5-itens;
+Kit de limpeza 5 itens;Mercado;44,90;Mercado Livre;online;https://exemplo.com.br/mercadolivre/kit-limpeza-5-itens;
+Kit de limpeza 5 itens;Mercado;42,50;Supermercado Bom Preço;fisica;https://exemplo.com.br/bompreco/kit-limpeza-5-itens;
+Arroz tipo 1 5kg;Mercado;27,90;Atacadão;fisica;https://exemplo.com.br/atacadao/arroz-tipo-1-5kg;
+Arroz tipo 1 5kg;Mercado;26,49;Assaí;fisica;https://exemplo.com.br/assai/arroz-tipo-1-5kg;
+Arroz tipo 1 5kg;Mercado;31,90;Mercado Livre;online;https://exemplo.com.br/mercadolivre/arroz-tipo-1-5kg;

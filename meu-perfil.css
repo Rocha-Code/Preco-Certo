@@ -498,3 +498,93 @@ header nav a:hover {
 .link-dica:hover {
     text-decoration: underline;
 }
+
+/* Meus anúncios */
+.meus-anuncios {
+    margin-top: 28px;
+}
+
+.contador {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 10px;
+    background-color: #e6f4ec;
+    color: #00734F;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 999px;
+    vertical-align: middle;
+}
+
+.vazio-anuncios {
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.imagem-padrao {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8f6ee;
+    color: #00734F;
+    font-size: 22px;
+    border-radius: 8px;
+}
+
+.acoes-anuncio {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+a.btn-ver-oferta {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0;
+    text-decoration: none;
+}
+
+.btn-editar,
+.btn-excluir {
+    height: 36px;
+    padding: 0 14px;
+    background-color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-editar {
+    color: #00734F;
+    border: 1.5px solid #00734F;
+}
+
+.btn-editar:hover {
+    background-color: #00734F;
+    color: #fff;
+}
+
+.btn-excluir {
+    color: #c0392b;
+    border: 1.5px solid #c0392b;
+}
+
+.btn-excluir:hover {
+    background-color: #c0392b;
+    color: #fff;
+}
+
+.btn-sair {
+    padding: 8px 18px;
+    color: #00734F;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid #00734F;
+    border-radius: 8px;
+}

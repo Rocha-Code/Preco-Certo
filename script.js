@@ -138,8 +138,8 @@ function editarProduto(id) {
         // Já está na página com o formulário (index)
         iniciarEdicaoPendente();
     } else {
-        // Está em "Meus preços": vai para o index, que preenche ao abrir
-        window.location.href = 'index.html#cadastrar-produto';
+        // Está em outra página: vai para "Meus preços", que preenche ao abrir
+        window.location.href = 'meus-precos.html';
     }
 }
 
@@ -238,36 +238,12 @@ function criarCard(produto) {
     // Coloca tudo dentro do bloco de informações, na ordem em que aparecem
     info.append(categoria, titulo, preco, loja, botao);
 
-    // Editar e Excluir aparecem só para o dono do anúncio
-    const usuario = usuarioAtual();
-    if (usuario && produto.dono === usuario.email) {
-        const acoes = criarElemento('div', 'card-acoes');
-
-        const btnEditar = criarElemento('button', 'btn-editar', 'Editar');
-        btnEditar.type = 'button';
-        btnEditar.addEventListener('click', function () {
-            editarProduto(produto.id);
-        });
-
-        const btnExcluir = criarElemento('button', 'btn-excluir', 'Excluir');
-        btnExcluir.type = 'button';
-        btnExcluir.addEventListener('click', function () {
-            excluirProduto(produto.id);
-        });
-
-        acoes.append(btnEditar, btnExcluir);
-        info.appendChild(acoes);
-    }
-
     // Coloca a imagem e as informações dentro do card
     card.append(imagem, info);
 
     // Devolve o card pronto
     return card;
 }
-
-
-
 
 // ===================================================================
 // 4. MOSTRAR O CATÁLOGO NA TELA
@@ -295,7 +271,39 @@ function renderizarCatalogo() {
     });
 }
 
-// Mostra só os anúncios do usuário logado (página "Meus preços")
+// Uma linha de "Meus anúncios" (perfil), com Ver oferta, Editar e Excluir
+function criarItemMeuAnuncio(produto) {
+    const item = document.createElement('li');
+
+    const tipo = produto.selecao === 'fisica' ? 'Loja física' : 'Online';
+    const info = criarElemento('div', 'li-superior');
+    info.append(
+        criarElemento('span', 'nome-item', produto.produto),
+        criarElemento('span', 'preco-item', formatarPreco(produto.preco)),
+        criarElemento('span', 'sub-info', produto.estabelecimento + ' • ' + tipo + ' • ' + produto.categoria)
+    );
+
+    const acoes = criarElemento('div', 'acoes-anuncio');
+
+    const btnEditar = criarElemento('button', 'btn-editar', 'Editar');
+    btnEditar.type = 'button';
+    btnEditar.addEventListener('click', function () {
+        editarProduto(produto.id);
+    });
+
+    const btnExcluir = criarElemento('button', 'btn-excluir', 'Excluir');
+    btnExcluir.type = 'button';
+    btnExcluir.addEventListener('click', function () {
+        excluirProduto(produto.id);
+    });
+
+    acoes.append(criarLinkOferta('btn-ver-oferta', 'Ver oferta', produto.link), btnEditar, btnExcluir);
+
+    item.append(criarImagemProduto(produto.imagem, produto.produto), info, acoes);
+    return item;
+}
+
+// Mostra só os anúncios do usuário logado (página do perfil)
 function renderizarMeusPrecos() {
     const lista = document.querySelector('#meus-lista');
     if (!lista) return;   // outra página: não faz nada
@@ -316,7 +324,7 @@ function renderizarMeusPrecos() {
     vazio.style.display = meus.length === 0 ? 'block' : 'none';
 
     meus.slice().reverse().forEach(function (produto) {
-        lista.appendChild(criarCard(produto));
+        lista.appendChild(criarItemMeuAnuncio(produto));
     });
 }
 
@@ -407,7 +415,11 @@ if (cadastroProduto) {
         cadastroProduto.reset();
         renderizarCatalogo();
         renderizarComparador();
-        document.querySelector('#catalogo').scrollIntoView({ behavior: 'smooth' });
+        renderizarMeusPrecos();
+
+        // Rola até a lista dos meus anúncios
+        const listaAnuncios = document.querySelector('#meus-anuncios');
+        if (listaAnuncios) listaAnuncios.scrollIntoView({ behavior: 'smooth' });
     });
 }
 
@@ -423,6 +435,8 @@ if (document.body.dataset.protegida && !usuarioAtual()) {
 
 // Desenha os produtos que já estavam salvos de visitas anteriores
 aplicarAcesso();
+const botaoSair = document.querySelector('#btn-sair');
+if (botaoSair) botaoSair.addEventListener('click', sair);
 iniciarEdicaoPendente();
 renderizarCatalogo();
 renderizarMeusPrecos();
@@ -854,6 +868,306 @@ function configurarComparador() {
 
 configurarComparador();
 renderizarComparador();
+
+// ===================================================================
+// 8. IMPORTAÇÃO POR CSV
+// ===================================================================
+
+const CATEGORIAS_VALIDAS = ['Eletrônicos', 'Casa', 'Moda', 'Mercado'];
+const LIMITE_LINHAS_CSV = 500;
+const LIMITE_TAMANHO_CSV = 1024 * 1024;   // 1 MB
+
+// Nomes aceitos para cada coluna (comparados sem acento e sem maiúsculas)
+const COLUNAS_CSV = {
+    produto: ['produto', 'nome'],
+    categoria: ['categoria'],
+    preco: ['preco', 'valor'],
+    estabelecimento: ['estabelecimento', 'loja', 'local'],
+    tipo: ['tipo', 'tipo de loja', 'tipo loja'],
+    link: ['link', 'url', 'localizacao ou link'],
+    imagem: ['imagem', 'link da imagem', 'foto']
+};
+
+// Transforma o texto do arquivo em linhas, e cada linha em uma lista de campos
+function lerCsv(texto) {
+    texto = texto.replace(/^\uFEFF/, '');   // tira o marcador que o Excel coloca no início
+
+    // Descobre o separador olhando a primeira linha: ";" ou ","
+    const primeira = texto.split(/\r?\n/)[0] || '';
+    const pontoVirgulas = (primeira.match(/;/g) || []).length;
+    const virgulas = (primeira.match(/,/g) || []).length;
+    const separador = pontoVirgulas > virgulas ? ';' : ',';
+
+    const linhas = [];
+    let linha = [];
+    let campo = '';
+    let entreAspas = false;
+
+    for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+
+        if (entreAspas) {
+            if (c === '"' && texto[i + 1] === '"') {
+                campo += '"';       // aspas duplas dentro do campo
+                i++;
+            } else if (c === '"') {
+                entreAspas = false;
+            } else {
+                campo += c;
+            }
+        } else if (c === '"') {
+            entreAspas = true;
+        } else if (c === separador) {
+            linha.push(campo);
+            campo = '';
+        } else if (c === '\n' || c === '\r') {
+            if (c === '\r' && texto[i + 1] === '\n') i++;
+            linha.push(campo);
+            campo = '';
+            linhas.push(linha);
+            linha = [];
+        } else {
+            campo += c;
+        }
+    }
+
+    // Último campo, se o arquivo não terminar com quebra de linha
+    if (campo !== '' || linha.length > 0) {
+        linha.push(campo);
+        linhas.push(linha);
+    }
+
+    // Descarta linhas totalmente vazias
+    return linhas.filter(function (l) {
+        return l.some(function (valor) { return valor.trim() !== ''; });
+    });
+}
+
+// "R$ 1.299,90" ou "189.90" vira número; se não der, devolve null
+function lerPrecoCsv(texto) {
+    let t = String(texto).replace(/R\$/gi, '').replace(/\s/g, '');
+    if (t === '') return null;
+
+    // Com vírgula: o ponto é separador de milhar (1.299,90 -> 1299.90)
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+
+    const numero = Number(t);
+    return Number.isFinite(numero) && numero >= 0 ? numero : null;
+}
+
+function lerTipoCsv(texto) {
+    const t = normalizar(texto);
+    if (t === 'fisica' || t === 'fisico' || t === 'loja fisica') return 'fisica';
+    if (t === '' || t === 'online' || t === 'virtual' || t === 'loja virtual') return 'online';
+    return null;
+}
+
+function lerCategoriaCsv(texto) {
+    const t = normalizar(texto);
+    return CATEGORIAS_VALIDAS.find(function (c) {
+        return normalizar(c) === t;
+    }) || null;
+}
+
+// Valida cada linha e salva as boas. Devolve quantas entraram e por que as outras não
+function importarLinhasCsv(linhas, usuario) {
+    const resultado = { importados: 0, ignorados: [], erroGeral: '' };
+
+    if (linhas.length < 2) {
+        resultado.erroGeral = 'O arquivo precisa ter o cabeçalho e pelo menos uma linha de dados.';
+        return resultado;
+    }
+
+    // Descobre em que posição está cada coluna
+    const cabecalho = linhas[0].map(normalizar);
+    const indice = {};
+    Object.keys(COLUNAS_CSV).forEach(function (campo) {
+        indice[campo] = cabecalho.findIndex(function (nome) {
+            return COLUNAS_CSV[campo].includes(nome);
+        });
+    });
+
+    const faltando = ['produto', 'categoria', 'preco', 'estabelecimento', 'link'].filter(function (campo) {
+        return indice[campo] === -1;
+    });
+    if (faltando.length > 0) {
+        resultado.erroGeral = 'Faltam colunas no cabeçalho: ' + faltando.join(', ') + '.';
+        return resultado;
+    }
+
+    const dados = linhas.slice(1);
+    if (dados.length > LIMITE_LINHAS_CSV) {
+        resultado.erroGeral = 'O arquivo tem ' + dados.length + ' linhas. O máximo é ' + LIMITE_LINHAS_CSV + '.';
+        return resultado;
+    }
+
+    const produtos = lerProdutos();
+    const linksUsados = new Set(produtos.map(function (p) { return p.link; }));
+    const novos = [];
+
+    dados.forEach(function (colunas, posicao) {
+        const numeroLinha = posicao + 2;   // +1 do cabeçalho, +1 porque a contagem começa em 1
+
+        function pegar(campo) {
+            const i = indice[campo];
+            return i === -1 ? '' : String(colunas[i] || '').trim();
+        }
+
+        const produto = pegar('produto');
+        const categoria = lerCategoriaCsv(pegar('categoria'));
+        const preco = lerPrecoCsv(pegar('preco'));
+        const estabelecimento = pegar('estabelecimento');
+        const selecao = lerTipoCsv(pegar('tipo'));
+        const link = pegar('link');
+        let imagem = pegar('imagem');
+
+        let motivo = '';
+        if (!produto) motivo = 'produto vazio';
+        else if (!categoria) motivo = 'categoria inválida (use Eletrônicos, Casa, Moda ou Mercado)';
+        else if (preco === null) motivo = 'preço inválido';
+        else if (!estabelecimento) motivo = 'estabelecimento vazio';
+        else if (!selecao) motivo = 'tipo inválido (use online ou fisica)';
+        else if (linkSeguro(link) === '#') motivo = 'link inválido (precisa começar com http:// ou https://)';
+        else if (linksUsados.has(link)) motivo = 'link já cadastrado';
+
+        if (motivo) {
+            resultado.ignorados.push('Linha ' + numeroLinha + ': ' + motivo);
+            return;
+        }
+
+        // Imagem é opcional: se o link dela for inválido, só ignora a imagem
+        if (imagem && linkSeguro(imagem) === '#') imagem = '';
+
+        linksUsados.add(link);
+        novos.push({
+            id: gerarId(),
+            produto: produto,
+            categoria: categoria,
+            preco: String(preco),
+            estabelecimento: estabelecimento,
+            selecao: selecao,
+            link: link,
+            imagem: imagem,
+            dono: usuario.email
+        });
+    });
+
+    if (novos.length > 0) {
+        localStorage.setItem('produtos', JSON.stringify(produtos.concat(novos)));
+    }
+
+    resultado.importados = novos.length;
+    return resultado;
+}
+
+// Lê o arquivo como texto, na codificação pedida
+function lerArquivoTexto(arquivo, codificacao) {
+    return new Promise(function (resolve, reject) {
+        const leitor = new FileReader();
+        leitor.onload = function () { resolve(leitor.result); };
+        leitor.onerror = function () { reject(leitor.error); };
+        leitor.readAsText(arquivo, codificacao);
+    });
+}
+
+// Mostra o resumo da importação (só textContent, nada vira HTML)
+function mostrarResumoCsv(area, tipo, titulo, detalhes) {
+    area.innerHTML = '';
+    area.className = 'resumo-csv ' + tipo;
+    area.appendChild(criarElemento('strong', '', titulo));
+
+    if (detalhes && detalhes.length > 0) {
+        const lista = document.createElement('ul');
+        detalhes.slice(0, 10).forEach(function (texto) {
+            lista.appendChild(criarElemento('li', '', texto));
+        });
+        if (detalhes.length > 10) {
+            lista.appendChild(criarElemento('li', '', '... e mais ' + (detalhes.length - 10) + ' linhas ignoradas.'));
+        }
+        area.appendChild(lista);
+    }
+}
+
+function configurarImportacaoCsv() {
+    const entrada = document.querySelector('#input-csv');
+    if (!entrada) return;   // outra página: não faz nada
+
+    const resumo = document.querySelector('#resumo-csv');
+    const botaoModelo = document.querySelector('#baixar-modelo');
+
+    // Gera a planilha modelo no próprio navegador
+    botaoModelo.addEventListener('click', function () {
+        const conteudo = '\uFEFF' +
+            'produto;categoria;preco;estabelecimento;tipo;link;imagem\r\n' +
+            'Fone Bluetooth JBL Tune 520BT;Eletrônicos;189,90;Magazine Luiza;online;https://exemplo.com/fone;\r\n' +
+            'Tênis casual unissex;Moda;149,90;Loja Centro;fisica;https://exemplo.com/tenis;https://exemplo.com/tenis.jpg\r\n';
+
+        const blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'modelo-precocerto.csv';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+    });
+
+    entrada.addEventListener('change', async function () {
+        const arquivo = entrada.files[0];
+        if (!arquivo) return;
+
+        const usuario = usuarioAtual();
+        if (!usuario) {
+            alert('Entre na sua conta para importar anúncios.');
+            window.location.href = 'login.html';
+            return;
+        }
+
+        if (!/\.csv$/i.test(arquivo.name)) {
+            mostrarResumoCsv(resumo, 'erro', 'Escolha um arquivo com a extensão .csv.');
+            entrada.value = '';
+            return;
+        }
+
+        if (arquivo.size > LIMITE_TAMANHO_CSV) {
+            mostrarResumoCsv(resumo, 'erro', 'O arquivo passa de 1 MB.');
+            entrada.value = '';
+            return;
+        }
+
+        try {
+            let texto = await lerArquivoTexto(arquivo, 'UTF-8');
+            // Se aparecer o caractere de erro, o arquivo é do Excel em ANSI: lê de novo
+            if (texto.includes('\uFFFD')) texto = await lerArquivoTexto(arquivo, 'windows-1252');
+
+            const resultado = importarLinhasCsv(lerCsv(texto), usuario);
+
+            if (resultado.erroGeral) {
+                mostrarResumoCsv(resumo, 'erro', resultado.erroGeral);
+            } else {
+                const titulo = resultado.importados + (resultado.importados === 1 ? ' anúncio importado.' : ' anúncios importados.');
+                const tipo = resultado.importados > 0 ? 'ok' : 'erro';
+                const aviso = resultado.ignorados.length > 0
+                    ? titulo + ' ' + resultado.ignorados.length + ' ignorado(s):'
+                    : titulo;
+                mostrarResumoCsv(resumo, tipo, aviso, resultado.ignorados);
+            }
+
+            // Atualiza as telas que existirem na página
+            renderizarCatalogo();
+            renderizarComparador();
+            renderizarMeusPrecos();
+
+        } catch (erro) {
+            mostrarResumoCsv(resumo, 'erro', 'Não foi possível ler o arquivo.');
+        }
+
+        entrada.value = '';   // permite escolher o mesmo arquivo de novo
+    });
+}
+
+configurarImportacaoCsv();
 
  // ===================================
  // MOSTRAR E ESCONDER SENHA
