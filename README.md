@@ -13,7 +13,6 @@
 - [O problema](#o-problema)
 - [Para que serve](#para-que-serve)
 - [Como funciona](#como-funciona)
-- [As telas](#as-telas)
 - [Principais recursos da plataforma](#principais-recursos-da-plataforma)
 - [Identidade visual](#identidade-visual)
 - [Tecnologias utilizadas](#tecnologias-utilizadas)
@@ -87,8 +86,6 @@ No desenho, o verde é o que o produtor faz, o dourado é o que a indústria faz
 | **5** | Escolhe a melhor alternativa. |
 
 A plataforma busca centralizar informações para tornar a pesquisa mais prática.
-
-## As telas
 
 ## Principais recursos da plataforma
 
